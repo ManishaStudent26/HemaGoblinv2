@@ -5,7 +5,7 @@ import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
-import { firebaseSignUp } from '../../../../HG_BE/auth';
+import { firebaseSignUp } from '../Firebase/auth';
 
 
 export default function RegisterForm(){
