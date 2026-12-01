@@ -11,12 +11,12 @@ const firebaseConfig = {
   messagingSenderId: process.env.VITE_FIREBASE_MESSAGE_SENDER_ID,
   appId: process.env.VITE_FIREBASE_APP_ID
 };
-class Firebase {
+class FirebaseStart {
  constructor() {
  app.initializeApp(firebaseConfig);
  }
 }
-const auth=getAuth(Firebase)
+const auth=getAuth(FirebaseStart)
 
 const db =getFirestore(app)
-export default {Firebase, auth, db}
+export default {FirebaseStart, auth, db}

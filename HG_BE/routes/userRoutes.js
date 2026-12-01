@@ -1,4 +1,4 @@
-import {db} from firebase.js
+import db from "../../HG_BE/firebaseauth"
 import { collection, addDoc } from "firebase/firestore"
 
 //Add new user to the data-base

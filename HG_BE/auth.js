@@ -1,5 +1,5 @@
 import {createUserWithEmailAndPassword, signInWithEmailAndPassword} from 'firebase/auth';
-import Firebase from firebase.js
+import FirebaseStart from './firebaseauth'
 import NewUser from './routes/userRoutes';
 
 
@@ -8,7 +8,7 @@ export async function signInWithCredentials(email, password) {
   try {
     return setPersistence(firebaseAuth, browserSessionPersistence).then(async () => {
       const userCredential = await signInWithEmailAndPassword(
-        Firebase,
+        FirebaseStart,
         email,
         password,
       );

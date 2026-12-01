@@ -6,8 +6,7 @@ import Container from '@mui/material/Container';
 import WaterDropIcon from '@mui/icons-material/WaterDrop';
 export default function TopBar(){
 
-    return (<AppBar position='static'
-    >
+    return (<AppBar position='static'>
         <Container maxWidth="xl">
             <Toolbar disableGutters>
                 <WaterDropIcon sx={{display:{xs:'none', md:'flex}, mr:1'}}}/>
