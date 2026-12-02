@@ -27,11 +27,8 @@ export default function RegisterForm(){
         const password=formJson.password
         const firstname=formJson.firstname
         const lastname=formJson.lastname
-        console.log(email),
-        console.log(firstname),
-        console.log(lastname),
-        firebaseSignUp(email, password, firstname, lastname)
-        handleClose;
+        firebaseSignUp(email, password, firstname, lastname);
+        handleClose();
 };
 
 return(
