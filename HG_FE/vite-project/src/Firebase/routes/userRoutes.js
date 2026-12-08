@@ -1,4 +1,4 @@
-import db from "../firebaseauth"
+import {db} from "../firebaseauth"
 import { collection, addDoc } from "firebase/firestore"
 
 //Add new user to the data-base

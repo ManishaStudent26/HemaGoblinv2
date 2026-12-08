@@ -1,6 +1,6 @@
 import {createUserWithEmailAndPassword, signInWithEmailAndPassword} from 'firebase/auth';
-import FirebaseStart from './firebaseauth'
-import NewUser from './routes/userRoutes';
+import {FirebaseStart, auth} from './firebaseauth'
+import {NewUser} from './routes/userRoutes';
 
 
 //Login
@@ -45,7 +45,7 @@ export const firebaseSignOut = async () => {
   export const firebaseSignUp =async (email, password, firstname, lastname)=>{ try
          {
   const newUser=await createUserWithEmailAndPassword(auth, email, password);
-  const addUser =await NewUser(newUser.uid, firstname, lastname);
+  await NewUser(newUser.uid, firstname, lastname);
   return{success:true}
     }
     catch(error){
@@ -54,7 +54,6 @@ export const firebaseSignOut = async () => {
             error: error.message,
         }
     }
-  
     
 };
 
