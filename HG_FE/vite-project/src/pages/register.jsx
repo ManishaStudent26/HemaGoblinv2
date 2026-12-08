@@ -10,8 +10,6 @@ import { firebaseSignUp } from '../Firebase/auth';
 
 export default function RegisterForm(){
     const[open, setOpen]= React.useState(false);
-    const[email, setEmail]= React.useState('');
-    const[password, setPassword]=React.useState('');
     const[isRegistering, setIsRegistering]=React.useState(false)
     const[errorMessage, setErrorMessage]=React.useState(false)
     const handleClickOpen =()=>{setOpen(true);};
@@ -19,14 +17,17 @@ export default function RegisterForm(){
         setOpen(false);
     }
 
-    const handleSubmit= (event)=> {
+    const handleSubmit= async (event)=> {
         event.preventDefault();
         const formData=new FormData(event.currentTarget)
         const formJson = Object.fromEntries(formData.entries());
-        try{firebaseSignUp(formJson.email, formJson.password, formJson.firstname, formJson.lastname);
-        handleClose();}
-        catch{error}
-};
+        const signupresult=await firebaseSignUp(formJson.email, formJson.password, formJson.firstname, formJson.lastname);
+            if (signupresult.success==true){
+                handleClose();}
+            else
+                {errorMessage}
+        
+    }
 
 return(
     <React.Fragment>
@@ -90,4 +91,4 @@ return(
         </Dialog>
 
     </React.Fragment>
-)}
+)};
