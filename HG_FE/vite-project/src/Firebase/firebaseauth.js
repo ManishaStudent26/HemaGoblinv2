@@ -15,4 +15,4 @@ const firebaseConfig = {
 const FirebaseStart=initializeApp(firebaseConfig);
 const auth=getAuth(FirebaseStart)
 const db =getFirestore(FirebaseStart)
-export default {FirebaseStart, auth, db}
+export {FirebaseStart, auth, db}
