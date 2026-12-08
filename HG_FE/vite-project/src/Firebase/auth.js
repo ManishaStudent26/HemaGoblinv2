@@ -45,7 +45,7 @@ export const firebaseSignOut = async () => {
   export const firebaseSignUp =async (email, password, firstname, lastname)=>{ try
          {
   const newUser=await createUserWithEmailAndPassword(auth, email, password);
-  await NewUser(newUser.uid, firstname, lastname);
+  await NewUser(newUser.user.uid, firstname, lastname);
   return{success:true}
     }
     catch(error){
