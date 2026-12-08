@@ -45,9 +45,8 @@ export const firebaseSignOut = async () => {
   export const firebaseSignUp =async (email, password, firstname, lastname)=>{ try
          {
   const newUser=await createUserWithEmailAndPassword(auth, email, password);
-  NewUser(newUser.uid, firstname, lastname)
-  return {success: true}
-
+  const addUser =await NewUser(newUser.uid, firstname, lastname);
+  return{success:true}
     }
     catch(error){
         return{
@@ -55,6 +54,8 @@ export const firebaseSignOut = async () => {
             error: error.message,
         }
     }
+  
+    
 };
 
 // Auth state observer

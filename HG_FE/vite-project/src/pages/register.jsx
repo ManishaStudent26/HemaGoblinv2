@@ -23,12 +23,9 @@ export default function RegisterForm(){
         event.preventDefault();
         const formData=new FormData(event.currentTarget)
         const formJson = Object.fromEntries(formData.entries());
-        const email=formJson.email
-        const password=formJson.password
-        const firstname=formJson.firstname
-        const lastname=formJson.lastname
-        firebaseSignUp(email, password, firstname, lastname);
-        handleClose();
+        try{firebaseSignUp(formJson.email, formJson.password, formJson.firstname, formJson.lastname);
+        handleClose();}
+        catch{error}
 };
 
 return(
