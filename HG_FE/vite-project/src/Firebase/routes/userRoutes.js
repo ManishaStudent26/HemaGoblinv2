@@ -4,7 +4,7 @@ import { collection, addDoc } from "firebase/firestore"
 //Add new user to the data-base
 export async function NewUser(uid, firstname, lastname){
  try{   
-    const docRef =await addDoc(collection(db, "users"),{
+    const docRef =await setDoc(collection(db, "users"),{
         uid: uid,
         firstname:firstname,
         lastname:lastname
