@@ -1,6 +1,7 @@
 import {createUserWithEmailAndPassword, signInWithEmailAndPassword} from 'firebase/auth';
-import {FirebaseStart, auth} from './firebaseauth'
+import {auth} from './firebaseauth'
 import {NewUser} from './routes/userRoutes';
+import { setPersistence } from 'firebase/auth';
 
 
 //Login
@@ -8,23 +9,16 @@ export async function signInWithCredentials(email, password) {
   try {
     return setPersistence(firebaseAuth, browserSessionPersistence).then(async () => {
       const userCredential = await signInWithEmailAndPassword(
-        FirebaseStart,
+        auth,
         email,
         password,
-      );
-      return {
-        success: true,
-        user: userCredential.user,
-        error: null,
-      };
-    });
-  } catch (error) {
-    return {
-      success: false,
-      user: null,
-      error: error.message || 'Failed to sign in with email/password',
-    };
+      )}
+    );
   }
+  catch (error) {
+      const errorCode=error.code;
+      const errorMessage= error.message
+    };
 }
 
 // Sign out
