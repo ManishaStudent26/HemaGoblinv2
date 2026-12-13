@@ -10,8 +10,8 @@ export async function signInWithCredentials(email, password) {
  try{
   await setPersistence(auth, browserSessionPersistence)
   await signInWithEmailAndPassword(auth, email, password)
-    const user = userCredential.user;
-  return{succes:true}
+    //const user = userCredential.user;
+  return{success:true}
   }
 catch(error){
   return{
