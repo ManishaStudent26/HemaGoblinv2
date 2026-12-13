@@ -6,12 +6,13 @@ import { setPersistence, browserSessionPersistence } from 'firebase/auth';
 
 //Login
 export async function signInWithCredentials(email, password) {
-setPersistence(firebaseAuth, browserSessionPersistence)
- try{await signInWithEmailAndPassword(auth, email, password)
-  .then((userCredential) => {
+
+ try{
+  await setPersistence(auth, browserSessionPersistence)
+  await signInWithEmailAndPassword(auth, email, password)
     const user = userCredential.user;
   return{succes:true}
-  })}
+  }
 catch(error){
   return{
     success: false,
