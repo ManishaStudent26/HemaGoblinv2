@@ -30,7 +30,7 @@ export default function TestSignInPage() {
             }
 
             const result = await signInWithCredentials(email, password);
-            if (result ==success){
+            if (result.success ==true){
               return console.log("Logged in")
             }
             else
