@@ -5,21 +5,17 @@ import { setPersistence, browserSessionPersistence } from 'firebase/auth';
 
 
 //Login
-export async function signInWithCredentials(email, password) {
-  try {
-    return setPersistence(auth, browserSessionPersistence).then(async () => {
-      const userCredential = await signInWithEmailAndPassword(
-        auth,
-        email,
-        password,
-      )}
-    );
-  }
-  catch (error) {
-      const errorCode=error.code;
-      const errorMessage= error.message
-    };
-}
+export function signInWithCredentials(email, password) {
+ signInWithEmailAndPassword(auth, email, password)
+  .then((userCredential) => {
+    // Signed in 
+    const user = userCredential.user;
+    // ...
+  })
+  .catch((error) => {
+    const errorCode = error.code;
+    const errorMessage = error.message;
+  });}
 
 // Sign out
 export const firebaseSignOut = async () => {
