@@ -19,15 +19,13 @@ export function signInWithCredentials(email, password) {
 
 // Sign out
 export const firebaseSignOut = async () => {
-  try {
-    await signOut(auth);
-    return { success: true };
-  } catch (error) {
-    return {
-      success: false,
-      error: error.message,
-    };
-  }
+signOut(auth).then(() => {
+  // Sign-out successful.
+}).catch((error) => {
+  const errorCode = error.code;
+  const errorMessage = error.message;
+});
+
 };
 
 //Sign up
