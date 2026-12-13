@@ -1,33 +1,44 @@
 import * as React from 'react';
 import { AppProvider } from '@toolpad/core/AppProvider';
+import { Navigate, useNavigate } from 'react-router';
 import { SignInPage } from '@toolpad/core/SignInPage';
 import { useTheme } from '@mui/material/styles';
 import RegisterForm from './register.jsx';
-import { signInWithCredentials, onAuthStateChanged } from '../Firebase/auth.js';
+import { signInWithCredentials} from '../Firebase/auth';
+import { useAuth } from '../Firebase/authContext.js';
 
 const providers = [
   { id: 'credentials', name: 'Email and Password' },
 ];
 
-const signIn = async (provider) => {
-  const promise = new Promise((resolve) => {
-    setTimeout(() => {
-      console.log(`Sign in with ${provider.id}`);
-      resolve({ error: 'This is a mock error message.' });
-    }, 500);
-  });
-  return promise;
-};
-
 export default function TestSignInPage() {
+  const { session, setSession, loading } = useSession();
   const theme = useTheme();
+  const navigate=useNavigate();
+
   return (
+
     <AppProvider>
        <SignInPage
-        signIn={signIn}
+        signIn={async(FormData)=>{try{
+            const email = formData?.get('email');
+            const password = formData?.get('password');
+
+            if (!email || !password) {
+              return { error: 'Email and password are required' };
+            }
+
+            result = await signInWithCredentials(email, password);
+          }
+          catch (error) {
+          return {
+            error: error instanceof Error ? error.message : 'An error occurred',
+          };
+        }
+      }}
         providers={providers}
         slotProps={{
-          form: { noValidate: true },
+          form: { noValidate: false },
           submitButton: {
             color: 'primary',
             variant: 'contained',
