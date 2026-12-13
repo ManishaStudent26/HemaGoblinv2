@@ -8,16 +8,15 @@ import { setPersistence, browserSessionPersistence } from 'firebase/auth';
 export async function signInWithCredentials(email, password) {
  try{await signInWithEmailAndPassword(auth, email, password)
   .then((userCredential) => {
-    // Signed in 
     const user = userCredential.user;
-    // ...
+  return{succes:true}
   })}
 catch(error){
   return{
     success: false,
     error: error.message
   }
-}
+}}
 
 // Sign out
 export const firebaseSignOut = async () => {
@@ -32,7 +31,7 @@ signOut(auth).then(() => {
 
 //Sign up
 
-  export const firebaseSignUp =async (email, password, firstname, lastname)=>{ try
+export const firebaseSignUp =async (email, password, firstname, lastname)=>{ try
          {
   const newUser=await createUserWithEmailAndPassword(auth, email, password);
   await NewUser(newUser.user.uid, firstname, lastname);
@@ -41,7 +40,7 @@ signOut(auth).then(() => {
     catch(error){
         return{
             success:false,
-            error: error.message
+            error: error.message,
         }
     }
     
