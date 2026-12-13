@@ -34,7 +34,7 @@ export default function TestSignInPage() {
               return console.log("Logged in")
             }
             else
-              {errorMessage}
+              {return {error:result.error}}
           }
           catch (error) {
           return {
