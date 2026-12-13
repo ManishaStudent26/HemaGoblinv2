@@ -1,4 +1,4 @@
-import {createUserWithEmailAndPassword, signInWithEmailAndPassword} from 'firebase/auth';
+import {createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut} from 'firebase/auth';
 import {auth} from './firebaseauth'
 import {NewUser} from './routes/userRoutes';
 import { setPersistence, browserSessionPersistence } from 'firebase/auth';
