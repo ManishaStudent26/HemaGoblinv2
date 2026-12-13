@@ -1,13 +1,13 @@
 import {createUserWithEmailAndPassword, signInWithEmailAndPassword} from 'firebase/auth';
 import {auth} from './firebaseauth'
 import {NewUser} from './routes/userRoutes';
-import { setPersistence } from 'firebase/auth';
+import { setPersistence, browserSessionPersistence } from 'firebase/auth';
 
 
 //Login
 export async function signInWithCredentials(email, password) {
   try {
-    return setPersistence(firebaseAuth, browserSessionPersistence).then(async () => {
+    return setPersistence(auth, browserSessionPersistence).then(async () => {
       const userCredential = await signInWithEmailAndPassword(
         auth,
         email,
@@ -24,7 +24,7 @@ export async function signInWithCredentials(email, password) {
 // Sign out
 export const firebaseSignOut = async () => {
   try {
-    await signOut(firebaseAuth);
+    await signOut(auth);
     return { success: true };
   } catch (error) {
     return {
