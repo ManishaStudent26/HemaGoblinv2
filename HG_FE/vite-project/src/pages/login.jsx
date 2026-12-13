@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { AppProvider } from '@toolpad/core/AppProvider';
-import {useNavigate } from 'react-router';
+//import {useNavigate } from 'react-router';
 import { SignInPage } from '@toolpad/core/SignInPage';
 import { useTheme } from '@mui/material/styles';
 import RegisterForm from './register.jsx';
@@ -12,15 +12,16 @@ const providers = [
 ];
 
 export default function TestSignInPage() {
-  const { session, setSession, loading } = useSession();
+  //const { session, setSession, loading } = useSession();
   const theme = useTheme();
-  const navigate=useNavigate();
+  //const navigate=useNavigate();
 
   return (
 
     <AppProvider>
        <SignInPage
-        signIn={async(formData)=>{try{
+       //provider is not use by needed for toolpad according to claude
+        signIn={async(provider, formData)=>{try{
             const email = formData?.get('email');
             const password = formData?.get('password');
 
@@ -28,7 +29,12 @@ export default function TestSignInPage() {
               return { error: 'Email and password are required' };
             }
 
-            result = await signInWithCredentials(email, password);
+            const result = await signInWithCredentials(email, password);
+            if (result ==success){
+              return console.log("Logged in")
+            }
+            else
+              {errorMessage}
           }
           catch (error) {
           return {
