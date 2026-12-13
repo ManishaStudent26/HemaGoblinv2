@@ -1,11 +1,11 @@
 import * as React from 'react';
 import { AppProvider } from '@toolpad/core/AppProvider';
-import { Navigate, useNavigate } from 'react-router';
+import {useNavigate } from 'react-router';
 import { SignInPage } from '@toolpad/core/SignInPage';
 import { useTheme } from '@mui/material/styles';
 import RegisterForm from './register.jsx';
 import { signInWithCredentials} from '../Firebase/auth';
-import { useAuth } from '../Firebase/authContext.js';
+//TO BE FIXED import { useAuth } from '../Firebase/authContext.js';
 
 const providers = [
   { id: 'credentials', name: 'Email and Password' },
@@ -20,7 +20,7 @@ export default function TestSignInPage() {
 
     <AppProvider>
        <SignInPage
-        signIn={async(FormData)=>{try{
+        signIn={async(formData)=>{try{
             const email = formData?.get('email');
             const password = formData?.get('password');
 
