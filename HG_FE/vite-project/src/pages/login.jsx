@@ -5,19 +5,19 @@ import { SignInPage } from '@toolpad/core/SignInPage';
 import { useTheme } from '@mui/material/styles';
 import RegisterForm from './register.jsx';
 import { signInWithCredentials} from '../Firebase/auth';
-//TO BE FIXED import { useAuth } from '../Firebase/authContext.js';
+import { useAuth } from '../Firebase/authContext.js';
 
 const providers = [
   { id: 'credentials', name: 'Email and Password' },
 ];
 
 export default function TestSignInPage() {
-  //const { session, setSession, loading } = useSession();
+  const {useractive}=useAuth();
   const theme = useTheme();
-  //const navigate=useNavigate();
+  const navigate=useNavigate();
 
   return (
-
+    <div>{useractive && (<Navigate to={'/dashboard'} replace={true} />)}
     <AppProvider>
        <SignInPage
        //provider is not use by needed for toolpad according to claude
@@ -31,6 +31,7 @@ export default function TestSignInPage() {
 
             const result = await signInWithCredentials(email, password);
             if (result.success ==true){
+              navigate
               return console.log("Logged in")
             }
             else
@@ -59,7 +60,6 @@ export default function TestSignInPage() {
       />
       <RegisterForm/>
     </AppProvider>
-
-    
+</div>
   );
 }
