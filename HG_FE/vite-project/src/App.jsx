@@ -3,7 +3,7 @@ import './App.css'
 import TestSignInPage from './pages/login.jsx'
 import Dashboard from './pages/dashboard.jsx'
 import { AuthProvider } from './Firebase/authContext.jsx'
-import { useRoutes } from "react-router-dom";
+import { useRoutes } from 'react-router'
 
 
 export default function App() {
