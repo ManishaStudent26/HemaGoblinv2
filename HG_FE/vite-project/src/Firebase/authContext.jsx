@@ -36,8 +36,8 @@ export function AuthProvider({children}){
     setCurrentUser}
 
 return (
-    <AuthContext.AuthProvider value={authValue}>
+    <AuthContext.Provider value={authValue}>
         (!loading &&children)
-        </AuthContext.AuthProvider>
+        </AuthContext.Provider>
 )
 };
