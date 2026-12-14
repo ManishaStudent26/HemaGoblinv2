@@ -6,7 +6,7 @@ import { AuthProvider } from './Firebase/authContext.jsx'
 import { useRoutes } from "react-router-dom";
 
 
-function App() {
+export default function App() {
   const routesArray = [
     {
       path: "*",
