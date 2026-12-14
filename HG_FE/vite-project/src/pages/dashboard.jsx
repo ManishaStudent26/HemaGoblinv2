@@ -47,7 +47,7 @@ function a11yProps(index) {
 //To add uid as variable for this function
 export default function Dashboard(){
 
-const theme= useTheme
+const theme= useTheme()
 const [value, setValue] = React.useState(0);
 
   const handleChange = (event, newValue) => {
@@ -63,7 +63,7 @@ return(
 
       <Tab icon={<TableViewSharpIcon />} label="TABLE VIEW" {...a11yProps(0)} />
       <Tab icon={<AutoGraphSharpIcon />} label="GRAPH VIEW"{...a11yProps(1)} />
-      <Tab icon={<AddSharpIcon/>} label="ADD VALUES" {...a11yProps(0)} />
+      <Tab icon={<AddSharpIcon/>} label="ADD VALUES" {...a11yProps(2)} />
     </Tabs>
     <TabPanel value={value} index={0}>
         Table View goes here
