@@ -34,11 +34,10 @@ export function AuthProvider({children}){
     userLogin,
     currentUser,
     setCurrentUser}
-};
 
 return (
     <AuthContext.AuthProvider value={authValue}>
         (!loading &&children)
         </AuthContext.AuthProvider>
 )
-
+};
