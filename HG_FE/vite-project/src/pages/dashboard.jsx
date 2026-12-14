@@ -47,7 +47,7 @@ function a11yProps(index) {
 //To add uid as variable for this function
 export default function Dashboard(){
 
-const theme= useTheme()
+const theme= useTheme();
 const [value, setValue] = React.useState(0);
 
   const handleChange = (event, newValue) => {
