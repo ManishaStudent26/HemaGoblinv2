@@ -58,15 +58,9 @@ return(
 //tabs to graph view, table view & values and notifications(table and graphs to be done in in components)
 <Tabs value={value} onChange={handleChange} aria-label="icon label tabs example">
 
-      <Tab icon={<TableViewSharpIcon />} label="TABLE VIEW"> 
-      <p>Table goes here</p>
-      </Tab>
-      <Tab icon={<AutoGraphSharpIcon />} label="GRAPH VIEW">
-      <p>Graph goes here</p>
-      </Tab>
-      <Tab icon={<AddSharpIcon/>} label="ADD VALUES">
-      <p>Form goes here</p>
-    </Tab>
+      <Tab icon={<TableViewSharpIcon />} label="TABLE VIEW"/>
+      <Tab icon={<AutoGraphSharpIcon />} label="GRAPH VIEW"/>
+      <Tab icon={<AddSharpIcon/>} label="ADD VALUES"/>
     </Tabs>
     </Container>
 
