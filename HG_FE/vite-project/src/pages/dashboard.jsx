@@ -58,8 +58,7 @@ const [value, setValue] = React.useState(0);
 return(
 //Open with Hi Name!
 <Container><h1> Hi USERFIRSTNAME</h1>
-//tabs to graph view, table view & values and notifications(table and graphs to be done in in components)
-//add drop down for specific blood value to filter
+
 <Tabs value={value} onChange={handleChange} aria-label="icon label tabs example">
 
       <Tab icon={<TableViewSharpIcon />} label="TABLE VIEW" {...a11yProps(0)} />
