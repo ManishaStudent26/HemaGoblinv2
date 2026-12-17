@@ -1,11 +1,11 @@
 import * as React from 'react';
 import { AppProvider } from '@toolpad/core/AppProvider';
-//import {useNavigate } from 'react-router';
+import {useNavigate } from 'react-router';
 import { SignInPage } from '@toolpad/core/SignInPage';
 import { useTheme } from '@mui/material/styles';
 import RegisterForm from './register.jsx';
 import { signInWithCredentials} from '../Firebase/auth';
-import { useAuth } from '../Firebase/authContext.js';
+import {useAuth} from '../Firebase/authContext.jsx'
 
 const providers = [
   { id: 'credentials', name: 'Email and Password' },
@@ -17,7 +17,7 @@ export default function TestSignInPage() {
   const navigate=useNavigate();
 
   return (
-    <div>{useractive && (<Navigate to={'/dashboard'} replace={true} />)}
+    <div>{useractive && (<navigate to={'/dashboard'} replace={true} />)}
     <AppProvider>
        <SignInPage
        //provider is not use by needed for toolpad according to claude
