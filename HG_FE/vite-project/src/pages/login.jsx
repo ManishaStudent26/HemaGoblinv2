@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { AppProvider } from '@toolpad/core/AppProvider';
-import {useNavigate } from 'react-router';
+import {Navigate } from 'react-router';
 import { SignInPage } from '@toolpad/core/SignInPage';
 import { useTheme } from '@mui/material/styles';
 import RegisterForm from './register.jsx';
@@ -12,12 +12,11 @@ const providers = [
 ];
 
 export default function TestSignInPage() {
-  const {useractive}=useAuth();
+  const {userLogin}=useAuth();
   const theme = useTheme();
-  const navigate=useNavigate();
 
   return (
-    <div>{useractive && (<navigate to={'/dashboard'} replace={true} />)}
+    <div>{userLogin && (<Navigate to={'/dashboard'} replace={true} />)}
     <AppProvider>
        <SignInPage
        //provider is not use by needed for toolpad according to claude
