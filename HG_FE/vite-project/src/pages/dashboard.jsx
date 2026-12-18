@@ -51,7 +51,7 @@ export default function Dashboard(){
 const {userLogin}=useAuth();
 const theme= useTheme();
 const [value, setValue] = React.useState(0);
-
+const userInfo=GetUser(userLogin.currentUser.uid)
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
@@ -61,7 +61,7 @@ return(
 //Open with Hi Name!
 <Container>
   {!userLogin &&(<Navigate to={'/login'} replace={true} />)}
-  <h1> Hi </h1>
+  <h1> Hi {userInfo.firstname}</h1>
 <Tabs value={value} onChange={handleChange} aria-label="icon label tabs example">
 
       <Tab icon={<TableViewSharpIcon />} label="TABLE VIEW" {...a11yProps(0)} />
