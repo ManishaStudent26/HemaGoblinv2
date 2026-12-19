@@ -56,8 +56,7 @@ const handleChange = (event, newValue) => {
     setValue(newValue);
   };
 const [value, setValue] = React.useState(0);
-if (typeof currentUser.uid !== 'undefined' && currentUser.uid !== null){
-  const userInfo=GetUser(currentUser.uid)}
+  const userInfo=GetUser(currentUser?.uid)
 
 
 
@@ -66,7 +65,7 @@ return(
 //Open with Hi Name!
 <Container>
   {!userLogin &&(<Navigate to={'/login'} replace={true} />)}
-  <h1> Hi {userInfo.userinfo.firstname}</h1>
+  <h1> Hi {userInfo.firstname}</h1>
 <Tabs value={value} onChange={handleChange} aria-label="icon label tabs example">
 
       <Tab icon={<TableViewSharpIcon />} label="TABLE VIEW" {...a11yProps(0)} />
