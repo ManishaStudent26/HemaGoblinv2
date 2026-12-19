@@ -34,5 +34,5 @@ export function GetUser(uid){
     }
     })
 },[uid])
-return[userinfo];
+return userinfo;
     }

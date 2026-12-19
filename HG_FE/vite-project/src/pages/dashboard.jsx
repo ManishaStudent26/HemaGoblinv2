@@ -52,11 +52,14 @@ export default function Dashboard(){
 const {userLogin}=useAuth();
 const{currentUser}=useAuth();
 const theme= useTheme();
-const [value, setValue] = React.useState(0);
-const userInfo=GetUser(currentUser.uid)
-  const handleChange = (event, newValue) => {
+const handleChange = (event, newValue) => {
     setValue(newValue);
   };
+const [value, setValue] = React.useState(0);
+if (typeof currentUser.uid !== 'undefined' && variable !== null){
+  const userInfo=GetUser(currentUser.uid)}
+
+
 
 
 return(
