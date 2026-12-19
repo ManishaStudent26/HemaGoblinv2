@@ -1,5 +1,5 @@
 import {db} from "../firebaseauth"
-import { doc, setDoc, getDocs} from "firebase/firestore"
+import { doc, setDoc, getDocs, getDoc} from "firebase/firestore"
 
 //Adding value(C in CRUD)
 export async function NewValue(uid, testdate, valuetype,value){
@@ -19,4 +19,26 @@ export async function NewValue(uid, testdate, valuetype,value){
     }
 }
 
+//Getting base values
+export function getBase(baseid){
+    const [baseValue, setBaseValue]=useState
+    getDoc(doc(db,"basevalues",baseid))
+    {
+       getDoc(doc(db,"users", uid))
+    .then(document => {if (document.exists()){
+        setBaseValue({
+            baseid:document.data().id,
+            min:document.data().min,
+            max:document.data().max,
+            measurement:document.data().measurement
+        })
+    }
+},[baseid])}
+return baseValue;
+    } 
+    
 //Getting value by user(R in CRUD)(TBD)
+
+//Edit values by valueid(U in CRUD)(TBD)
+
+//Delete values by valueid(D in CRUD)(TBD)
