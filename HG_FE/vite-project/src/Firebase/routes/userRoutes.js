@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {db} from "../firebaseauth"
 import { doc, setDoc, getDoc} from "firebase/firestore"
 
@@ -19,7 +19,7 @@ catch(e){
 
 
 export function GetUser(uid){
-    const [userinfo, setuserinfo]=useStat({
+    const [userinfo, setuserinfo]=useState({
         firstname:'',
         lastname:''
     })
@@ -33,5 +33,6 @@ export function GetUser(uid){
         })
     }
     })
-},[])
+},[uid])
+return[userinfo];
     }
