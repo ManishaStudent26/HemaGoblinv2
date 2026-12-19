@@ -11,6 +11,7 @@ import AddSharpIcon from '@mui/icons-material/AddSharp';
 import Container from "@mui/material/Container";
 import { GetUser } from "../Firebase/routes/userRoutes";
 import { Navigate } from "react-router";
+import { useAuth } from "../Firebase/authContext";
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -49,9 +50,10 @@ function a11yProps(index) {
 //To add uid as variable for this function
 export default function Dashboard(){
 const {userLogin}=useAuth();
+const{currentUser}=useAuth();
 const theme= useTheme();
 const [value, setValue] = React.useState(0);
-const userInfo=GetUser(userLogin.currentUser.uid)
+const userInfo=GetUser(currentUser.uid)
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
