@@ -20,14 +20,10 @@ catch(e){
 
 
 export function GetUser(uid){
-    if(uid==null){
-    firebaseSignOut
-    }
-    else{
     const [userinfo, setuserinfo]=useState({
         firstname:'',
         lastname:''
-    })}
+    })
 
     useEffect(()=>{
     getDoc(doc(db,"users", uid))
