@@ -1,5 +1,7 @@
-import { FormControl, } from "@mui/material"
+import Button from '@mui/material/Button';
+import TextField from '@mui/material/TextField';
 import { NewValue } from "../../Firebase/routes/valueRoutes";
+import { DateField } from '@mui/x-date-pickers/DateField';
 
 export default function ValueForm(uid)
 {
@@ -8,15 +10,15 @@ export default function ValueForm(uid)
             event.preventDefault();
             const formData=new FormData(event.currentTarget)
             const formJson = Object.fromEntries(formData.entries());
-            const saveValue=await NewValue(uid,formJson.testdate, formJson.valuetype, formJson.value);
-               if (NewValue.success==true){
+            const saveValue=await NewValue(uid,formJson.Testdate, formJson.valuetype, formJson.bloodvalue);
+               if (NewValue.success==true){console.log("Value saved: to  be replaced with alert")
                     }
               else
               {errorMessage}
             
         }
     return(
-    <Container>
+    <div>
     
     <form onSubmit={handleSubmit} id="value-form">    
     <DateField label="Testdate" />
@@ -27,7 +29,7 @@ export default function ValueForm(uid)
             variant="standard"
             sx={{ m: 1, width: '25ch' }}
             slotProps={{
-              select: { native: true, startAdornment: infoStartAdornment },
+              select: { native: true},
             }}
           >
             <option value="Lithium">Lithium</option>
@@ -39,5 +41,5 @@ export default function ValueForm(uid)
  <TextField id="standard-basic" label="bloodvalue" variant="standard" />
  <Button type="submit" form ="value-form">Submit</Button>
  </form>
-</Container>)
+</div>)
 }
