@@ -12,7 +12,7 @@ import Container from "@mui/material/Container";
 import { GetUser } from "../Firebase/routes/userRoutes";
 import { Navigate } from "react-router";
 import { useAuth } from "../Firebase/authContext";
-import valueForm from "../assets/components/valueForm";
+import ValueForm from "../assets/components/valueForm";
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -63,7 +63,6 @@ const [value, setValue] = React.useState(0);
 
 
 return(
-//Open with Hi Name!
 <Container>
   {!userLogin &&(<Navigate to={'/login'} replace={true} />)}
   <h1> Hi {userInfo.firstname}</h1>
@@ -80,7 +79,7 @@ return(
         Graph goes here
       </TabPanel>
       <TabPanel value={value} index={2}>
-        <valueForm uid={currentUser.uid}></valueForm>
+        <ValueForm uid={currentUser.uid}></ValueForm>
         </TabPanel>
     </Container>
 );
