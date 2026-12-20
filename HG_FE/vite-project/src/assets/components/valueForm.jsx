@@ -14,7 +14,7 @@ export default function ValueForm(uid)
             event.preventDefault();
             const formData=new FormData(event.currentTarget)
             const formJson = Object.fromEntries(formData.entries());
-            const saveValue=await NewValue(uid,formJson.Testdate, formJson.valuetype, formJson.bloodvalue);
+            const saveValue=await NewValue(uid,formJson.testdate, formJson.valuetype, formJson.value);
                if (NewValue.success==true){console.log("Value saved: to  be replaced with alert")
                     }
               else
@@ -25,10 +25,11 @@ export default function ValueForm(uid)
     <div>
     
     <form onSubmit={handleSubmit} id="value-form">    
-    <LocalizationProvider dateAdapter={AdapterDayjs}><DateField label="Testdate" /></LocalizationProvider>
+    <LocalizationProvider dateAdapter={AdapterDayjs}><DateField label="Testdate" name="testdate"/></LocalizationProvider>
     <TextField
             select
-            label="valuetype"
+            label="Valuetype"
+            name="valuetype"
             defaultValue={20}
             variant="standard"
             sx={{ m: 1, width: '25ch' }}
@@ -42,7 +43,7 @@ export default function ValueForm(uid)
             <option value="TSH">TSH</option>
           </TextField>
 
- <TextField id="standard-basic" label="bloodvalue" variant="standard" />
+ <TextField id="standard-basic" label="Amount" name="value" variant="standard" />
  <Button type="submit" form ="value-form">Submit</Button>
  </form>
 </div>)
