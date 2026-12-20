@@ -7,7 +7,7 @@ import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs';
 import { useTheme } from '@mui/material/styles';
 import { useState } from 'react';
 
-export default function ValueForm(uid)
+export default function ValueForm({uid})
 {
     // for alert when submitted succesfully const handleOpen =async (event)=>{}
     const theme = useTheme();
