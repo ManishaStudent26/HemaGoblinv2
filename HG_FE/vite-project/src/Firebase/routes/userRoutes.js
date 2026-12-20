@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import {db} from "../firebaseauth"
 import { doc, setDoc, getDoc} from "firebase/firestore"
+import { firebaseSignOut } from "../auth";
 
 //Add new user to the data-base
 export async function NewUser(uid, firstname, lastname){
@@ -19,10 +20,14 @@ catch(e){
 
 
 export function GetUser(uid){
+    if(uid==null){
+    firebaseSignOut
+    }
+    else{
     const [userinfo, setuserinfo]=useState({
         firstname:'',
         lastname:''
-    })
+    })}
 
     useEffect(()=>{
     getDoc(doc(db,"users", uid))
