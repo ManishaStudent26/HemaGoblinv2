@@ -1,12 +1,11 @@
 import {db} from "../firebaseauth"
-import { doc, setDoc, getDocs, getDoc} from "firebase/firestore"
-import { addDoc } from "firebase/firestore";
+import { doc, addDoc, getDocs, getDoc, collection} from "firebase/firestore"
 
 //Adding value(C in CRUD)
 export async function NewValue(uid, testdate, valuetype,value){
 
     try{
-        const valueRef= await addDoc((db, "bloodvalues"),{
+        const valueRef= await addDoc(collection(db, "bloodvalues"),{
             uid:uid,
             testdate: testdate,
             valuetype: valuetype,
