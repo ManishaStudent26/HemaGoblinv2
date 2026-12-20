@@ -2,11 +2,15 @@ import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import { NewValue } from "../../Firebase/routes/valueRoutes";
 import { DateField } from '@mui/x-date-pickers/DateField';
+import {LocalizationProvider} from '@mui/x-date-pickers/LocalizationProvider';
+import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs';
+import { useTheme } from "@emotion/react";
 
 export default function ValueForm(uid)
 {
     // for alert when submitted succesfully const handleOpen =async (event)=>{}
-    const handleSubmit= async (event)=> {
+    const theme = useTheme()
+      const handleSubmit= async (event)=> {
             event.preventDefault();
             const formData=new FormData(event.currentTarget)
             const formJson = Object.fromEntries(formData.entries());
@@ -21,7 +25,7 @@ export default function ValueForm(uid)
     <div>
     
     <form onSubmit={handleSubmit} id="value-form">    
-    <DateField label="Testdate" />
+    <LocalizationProvider dateAdapter={AdapterDayjs}><DateField label="Testdate" /></LocalizationProvider>
     <TextField
             select
             label="valuetype"
