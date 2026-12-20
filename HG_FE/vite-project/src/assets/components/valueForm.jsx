@@ -1,7 +1,7 @@
 import { FormControl, } from "@mui/material"
 import { NewValue } from "../../Firebase/routes/valueRoutes";
 
-export default function valueForm(uid)
+export default function ValueForm(uid)
 {
     // for alert when submitted succesfully const handleOpen =async (event)=>{}
     const handleSubmit= async (event)=> {
@@ -17,7 +17,8 @@ export default function valueForm(uid)
         }
     return(
     <Container>
-    <FormControl>    
+    
+    <form onSubmit={handleSubmit} id="value-form">    
     <DateField label="Testdate" />
     <TextField
             select
@@ -36,9 +37,7 @@ export default function valueForm(uid)
           </TextField>
 
  <TextField id="standard-basic" label="bloodvalue" variant="standard" />
- </FormControl>
+ <Button type="submit" form ="value-form">Submit</Button>
+ </form>
 </Container>)
 }
-
-//submit-> on submit give success message
-//fill restrictions
