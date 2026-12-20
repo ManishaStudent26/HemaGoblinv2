@@ -7,7 +7,7 @@ import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs';
 import { useTheme } from '@mui/material/styles';
 import { useState } from 'react';
 
-export default function ValueForm({uid})
+export default function ValueForm(uid)
 {
     // for alert when submitted succesfully const handleOpen =async (event)=>{}
     const theme = useTheme();
@@ -20,7 +20,9 @@ export default function ValueForm({uid})
                if (saveValue.success==true){console.log("Value saved: to  be replaced with alert")
                     }
               else
-              {errorMessage}
+              {return { success: false, error: e.message }
+
+              }
             
         }
     return(

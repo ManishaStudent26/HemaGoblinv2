@@ -17,6 +17,7 @@ export async function NewValue({uid}, testdate, valuetype,value){
     }
     catch(e){
         console.error("Error adding new value to Firestore:", e)
+        return {success:false}
     }
 }
 
