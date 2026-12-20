@@ -79,7 +79,7 @@ return(
         Graph goes here
       </TabPanel>
       <TabPanel value={value} index={2}>
-        <ValueForm value={currentUser?.uid}></ValueForm>
+        <ValueForm uid={uid}></ValueForm>
         </TabPanel>
     </Container>
 );

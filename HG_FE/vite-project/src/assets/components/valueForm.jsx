@@ -1,21 +1,23 @@
 import Button from '@mui/material/Button';
-import TextField from '@mui/material/TextField';
+import TextField from '@mui/material/TextField'
 import { NewValue } from '../../Firebase/routes/valueRoutes';
 import { DateField } from '@mui/x-date-pickers/DateField';
 import {LocalizationProvider} from '@mui/x-date-pickers/LocalizationProvider';
 import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs';
 import { useTheme } from '@mui/material/styles';
+import { useState } from 'react';
 
 export default function ValueForm(uid)
 {
     // for alert when submitted succesfully const handleOpen =async (event)=>{}
-    const theme = useTheme()
+    const theme = useTheme();
+    const[errorMessage, setErrorMessage]=useState(false);
       const handleSubmit= async (event)=> {
             event.preventDefault();
             const formData=new FormData(event.currentTarget)
             const formJson = Object.fromEntries(formData.entries());
             const saveValue=await NewValue(uid,formJson.testdate, formJson.valuetype, formJson.value);
-               if (NewValue.success==true){console.log("Value saved: to  be replaced with alert")
+               if (saveValue.success==true){console.log("Value saved: to  be replaced with alert")
                     }
               else
               {errorMessage}

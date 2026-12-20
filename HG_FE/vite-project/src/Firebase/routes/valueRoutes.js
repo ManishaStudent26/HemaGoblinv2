@@ -2,7 +2,7 @@ import {db} from "../firebaseauth"
 import { doc, addDoc, getDocs, getDoc, collection} from "firebase/firestore"
 
 //Adding value(C in CRUD)
-export async function NewValue(uid, testdate, valuetype,value){
+export async function NewValue({uid}, testdate, valuetype,value){
 
     try{
         const valueRef= await addDoc(collection(db, "bloodvalues"),{
@@ -12,10 +12,11 @@ export async function NewValue(uid, testdate, valuetype,value){
             value: value
 
         });
-        console.log("New value was saved")
+        console.log("New value was saved");
+        return {success:true};
     }
     catch(e){
-        console.error("Error adding new user to Firestore:", e)
+        console.error("Error adding new value to Firestore:", e)
     }
 }
 
