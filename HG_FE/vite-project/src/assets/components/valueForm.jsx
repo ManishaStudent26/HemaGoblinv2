@@ -8,6 +8,7 @@ import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs';
 import { useTheme } from '@mui/material/styles';
 import { useState } from 'react';
 import { getBase } from '../../Firebase/routes/valueRoutes';
+import InputAdornment from '@mui/material/InputAdornment';
 
 export default function ValueForm(uid)
 {
@@ -69,7 +70,8 @@ export default function ValueForm(uid)
             <option value="TSH">TSH</option>
           </Select>
 
- <TextField id="standard-basic" label="Amount" name="value" variant="standard" />
+ <TextField id="standard-basic" label="Amount" name="value" variant="standard"   
+              slotProps={{input:{endAdornment:<InputAdornment position="end">{baseMeasurement}</InputAdornment>}}}/>
  <Button type="submit" form ="value-form">Submit</Button>
  </form>
 </div>)
