@@ -18,7 +18,6 @@ export default function ValueForm(uid)
     const[baseMeasurement, setBaseMeasurement]=useState(null)
     const[hardMin, setHardMin]=useState(null)
     const[hardMax, setHardMax]=useState(null)
-    const userInfo=GetUser(selectedValue)
       const handleSubmit= async (event)=> {
             event.preventDefault();
             const formData=new FormData(event.currentTarget)

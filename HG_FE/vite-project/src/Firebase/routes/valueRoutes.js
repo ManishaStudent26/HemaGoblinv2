@@ -23,7 +23,14 @@ export async function NewValue({uid}, testdate, valuetype,value){
 
 //Getting base values
 export function getBase(baseid){
-    const [baseValue, setBaseValue]=useState
+    const [baseValue, setBaseValue]=useState({
+        baseid:'',
+            min:'',
+            max:'',
+            hardmin:'',
+            hardmax:'',
+            measurement:''
+    })
     getDoc(doc(db,"basevalues",baseid))
     {
        getDoc(doc(db,"users", uid))
