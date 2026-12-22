@@ -48,14 +48,13 @@ export default function ValueForm(uid)
       }
     },[selectedValue])
     return(
-    <div>
+    <container>
     
     <form onSubmit={handleSubmit} id="value-form">    
     <LocalizationProvider dateAdapter={AdapterDayjs}><DateField label="Testdate" name="testdate"/></LocalizationProvider>
     <Select
             label="Valuetype"
             name="valuetype"
-            defaultValue={Lithium}
             value={selectedValue} // ...force the select's value to match the state variable...
             onChange={e => setSelectedValue(e.target.value)}
             variant="standard"
@@ -74,5 +73,5 @@ export default function ValueForm(uid)
               slotProps={{input:{endAdornment:<InputAdornment position="end">{baseMeasurement}</InputAdornment>}}}/>
  <Button type="submit" form ="value-form">Submit</Button>
  </form>
-</div>)
+</container>)
 }
