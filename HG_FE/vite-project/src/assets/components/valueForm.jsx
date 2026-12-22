@@ -1,17 +1,21 @@
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField'
+import Select from '@mui/material/Select';
 import { NewValue } from '../../Firebase/routes/valueRoutes';
 import { DateField } from '@mui/x-date-pickers/DateField';
 import {LocalizationProvider} from '@mui/x-date-pickers/LocalizationProvider';
 import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs';
 import { useTheme } from '@mui/material/styles';
 import { useState } from 'react';
+import { getBase } from '../../Firebase/routes/valueRoutes';
 
 export default function ValueForm(uid)
 {
     // for alert when submitted succesfully const handleOpen =async (event)=>{}
     const theme = useTheme();
     const[errorMessage, setErrorMessage]=useState(false);
+    const[selectedValue, setSelectedValue]=useState('Lithium')
+    
       const handleSubmit= async (event)=> {
             event.preventDefault();
             const formData=new FormData(event.currentTarget)
@@ -30,11 +34,12 @@ export default function ValueForm(uid)
     
     <form onSubmit={handleSubmit} id="value-form">    
     <LocalizationProvider dateAdapter={AdapterDayjs}><DateField label="Testdate" name="testdate"/></LocalizationProvider>
-    <TextField
-            select
+    <Select
             label="Valuetype"
             name="valuetype"
-            defaultValue={20}
+            defaultValue={Lithium}
+            value={selectedValue} // ...force the select's value to match the state variable...
+            onChange={e => setSelectedValue(e.target.value)}
             variant="standard"
             sx={{ m: 1, width: '25ch' }}
             slotProps={{
@@ -45,7 +50,7 @@ export default function ValueForm(uid)
             <option value="Calcium">Calcium</option>
             <option value="eGFR">eGFR</option>
             <option value="TSH">TSH</option>
-          </TextField>
+          </Select>
 
  <TextField id="standard-basic" label="Amount" name="value" variant="standard" />
  <Button type="submit" form ="value-form">Submit</Button>
