@@ -31,9 +31,9 @@ export default function ValueForm(uid)
       const baseresult=getBase(selectedValue)
     return(
     <container>
-    
+  
     <form onSubmit={handleSubmit} id="value-form">    
-    <LocalizationProvider dateAdapter={AdapterDayjs}><DateField label="Testdate" name="testdate" type="date" required:true/></LocalizationProvider>
+    <LocalizationProvider dateAdapter={AdapterDayjs}><DateField required label="Testdate" name="testdate" type="date" required:true/></LocalizationProvider>
     <TextField
             select      
             label="Valuetype"
@@ -53,7 +53,7 @@ export default function ValueForm(uid)
             <option value="TSH">TSH</option>
           </TextField>
 
- <TextField id="standard-basic" label="Amount" name="value" variant="standard" type="number"
+ <TextField required id="standard-basic" label="Amount" name="value" variant="standard" type="number"
               slotProps={{input:{endAdornment:<InputAdornment position="end">{baseresult.measurement}</InputAdornment>
 }, htmlInput:{min:baseresult.hardmin, max:baseresult.hardmax, step:"0.1"}}}/>
  <Button type="submit" form ="value-form">Submit</Button>
