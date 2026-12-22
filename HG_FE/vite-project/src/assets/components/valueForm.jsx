@@ -34,7 +34,8 @@ export default function ValueForm(uid)
     
     <form onSubmit={handleSubmit} id="value-form">    
     <LocalizationProvider dateAdapter={AdapterDayjs}><DateField label="Testdate" name="testdate"/></LocalizationProvider>
-    <Select
+    <TextField
+            select
             label="Valuetype"
             name="valuetype"
             defaultValue='Lithium'
@@ -50,7 +51,7 @@ export default function ValueForm(uid)
             <option value="Calcium">Calcium</option>
             <option value="eGFR">eGFR</option>
             <option value="TSH">TSH</option>
-          </Select>
+          </TextField>
 
  <TextField id="standard-basic" label="Amount" name="value" variant="standard"   
               slotProps={{input:{endAdornment:<InputAdornment position="end">{baseresult.measurement}</InputAdornment>}}}/>
