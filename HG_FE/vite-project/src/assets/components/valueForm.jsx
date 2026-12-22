@@ -16,9 +16,6 @@ export default function ValueForm(uid)
     const theme = useTheme();
     const[errorMessage, setErrorMessage]=useState(false);
     const[selectedValue, setSelectedValue]=useState('Lithium')
-    const[baseMeasurement, setBaseMeasurement]=useState(null)
-    const[hardMin, setHardMin]=useState(null)
-    const[hardMax, setHardMax]=useState(null)
       const handleSubmit= async (event)=> {
             event.preventDefault();
             const formData=new FormData(event.currentTarget)
@@ -31,22 +28,7 @@ export default function ValueForm(uid)
 
               }
         }
-    useEffect(()=> {
-      let ignore =false;
-      setBaseMeasurement(null);
-      setHardMax(null);
-      setHardMin(null);
-      getBase(selectedValue).then(baseresult=>{
-        if(!ignore){
-          setBaseMeasurement(baseresult.measurement)
-          setHardMin(baseresult.hardmin)
-          setHardMax(baseresult.hardmax)
-        }
-      });
-      return()=>{
-        ignore=true;
-      }
-    },[selectedValue])
+      const baseresult=getBase(selectedValue)
     return(
     <container>
     
@@ -55,6 +37,7 @@ export default function ValueForm(uid)
     <Select
             label="Valuetype"
             name="valuetype"
+            defaultValue='Lithium'
             value={selectedValue} // ...force the select's value to match the state variable...
             onChange={e => setSelectedValue(e.target.value)}
             variant="standard"
@@ -70,7 +53,7 @@ export default function ValueForm(uid)
           </Select>
 
  <TextField id="standard-basic" label="Amount" name="value" variant="standard"   
-              slotProps={{input:{endAdornment:<InputAdornment position="end">{baseMeasurement}</InputAdornment>}}}/>
+              slotProps={{input:{endAdornment:<InputAdornment position="end">{baseresult.measurement}</InputAdornment>}}}/>
  <Button type="submit" form ="value-form">Submit</Button>
  </form>
 </container>)
