@@ -32,6 +32,8 @@ export function getBase(baseid){
             baseid:document.data().id,
             min:document.data().min,
             max:document.data().max,
+            hardmin:document.data().hardMin,
+            hardmax:document.data().hardMax,
             measurement:document.data().measurement
         })
     }

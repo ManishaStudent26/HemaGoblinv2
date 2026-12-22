@@ -15,7 +15,10 @@ export default function ValueForm(uid)
     const theme = useTheme();
     const[errorMessage, setErrorMessage]=useState(false);
     const[selectedValue, setSelectedValue]=useState('Lithium')
-    
+    const[baseMeasurement, setBaseMeasurement]=useState(null)
+    const[hardMin, setHardMin]=useState(null)
+    const[hardMax, setHardMax]=useState(null)
+    const userInfo=GetUser(selectedValue)
       const handleSubmit= async (event)=> {
             event.preventDefault();
             const formData=new FormData(event.currentTarget)
@@ -27,8 +30,23 @@ export default function ValueForm(uid)
               {return { success: false, error: e.message }
 
               }
-            
         }
+    useEffect(()=> {
+      let ignore =false;
+      setBaseMeasurement(null);
+      setHardMax(null);
+      setHardMin(null);
+      getBase(selectedValue).then(baseresult=>{
+        if(!ignore){
+          setBaseMeasurement(baseresult.measurement)
+          setHardMin(baseresult.hardmin)
+          setHardMax(baseresult.hardmax)
+        }
+      });
+      return()=>{
+        ignore=true;
+      }
+    },[selectedValue])
     return(
     <div>
     
