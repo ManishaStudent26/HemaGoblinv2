@@ -32,9 +32,8 @@ export function getBase(baseid){
             hardmax:'',
             measurement:''
     })
+    useEffect(()=>{
     getDoc(doc(db,"basevalues",baseid))
-    {
-       getDoc(doc(db,"users", uid))
     .then(document => {if (document.exists()){
         setBaseValue({
             baseid:document.data().id,
@@ -45,9 +44,9 @@ export function getBase(baseid){
             measurement:document.data().measurement
         })
     }
-},[baseid])}
-return baseValue;
-    } 
+})
+},[baseid])
+return baseValue} 
     
 //Getting value by user(R in CRUD)(TBD)
 
