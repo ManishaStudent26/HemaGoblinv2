@@ -13,7 +13,8 @@ import { GetUser } from "../Firebase/routes/userRoutes";
 import { Navigate } from "react-router";
 import { useAuth } from "../Firebase/authContext";
 import ValueForm from "../assets/components/valueForm";
-
+import TableView from '../assets/components/table';
+import { getValuesbyUser } from '../Firebase/routes/valueRoutes';
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
 
@@ -52,6 +53,7 @@ function a11yProps(index) {
 export default function Dashboard(){
 const {userLogin}=useAuth();
 const{currentUser}=useAuth();
+const dataCollection=getValuesbyUser(currentUser?.uid);
 const theme= useTheme();
 const handleChange = (event, newValue) => {
     setValue(newValue);
@@ -73,7 +75,7 @@ return(
       <Tab icon={<AddSharpIcon/>} label="ADD VALUES" {...a11yProps(2)} />
     </Tabs>
     <TabPanel value={value} index={0}>
-        Table View goes here
+        <TableView dataCollection={dataCollection}/>
       </TabPanel>
       <TabPanel value={value} index={1}>
         Graph goes here
