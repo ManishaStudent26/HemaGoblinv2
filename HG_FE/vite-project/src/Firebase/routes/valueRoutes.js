@@ -56,7 +56,7 @@ useEffect(()=>{
     const unsubscribe=onSnapshot(x,(QuerySnapshot)=>
         {const valuecollection=[]
         QuerySnapshot.forEach((doc)=>{
-        valuecollection.push({doc.id,...doc.data()});})
+        valuecollection.push({id:doc.id,...doc.data()});})
         setUserValues(valuecollection)}
     )
     return()=>unsubscribe();
