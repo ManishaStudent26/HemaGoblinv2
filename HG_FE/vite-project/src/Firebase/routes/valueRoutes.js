@@ -53,8 +53,9 @@ export function getValuesbyUser(uid){
 const[userValues, setUserValues]=useState([])
 useEffect(()=>{
     const x=query(collection(db, "bloodvalues"), where ("uid", "==", uid));
-    valuecollection=[]
-const unsubscribe=onSnapshot(x,(QuerySnapshot)=>QuerySnapshot.forEach((doc)=>{valuecollection.push(doc.data());}),uid)});
+const unsubscribe=onSnapshot(x,(QuerySnapshot)=>QuerySnapshot.forEach((doc)=>{
+    const valuecollection=[]
+    valuecollection.push(doc.data());}),uid)});
 setUserValues(valuecollection)
 };
 
