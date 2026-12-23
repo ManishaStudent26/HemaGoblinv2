@@ -20,7 +20,7 @@ export default function ValueForm(uid)
             event.preventDefault();
             const formData=new FormData(event.currentTarget)
             const formJson = Object.fromEntries(formData.entries());
-            const saveValue=await NewValue(uid,formJson.testdate, formJson.valuetype, formJson.value);
+            const saveValue=await NewValue(uid,daysjs(formJson.testdate).toDate(), formJson.valuetype, formJson.value);
                if (saveValue.success==true){console.log("Value saved: to  be replaced with alert")
                     }
               else
