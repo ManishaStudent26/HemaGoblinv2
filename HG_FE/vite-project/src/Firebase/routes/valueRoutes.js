@@ -52,7 +52,7 @@ return baseValue}
 export function getValuesbyUser(uid){
 const[userValues, setUserValues]=useState([])
 const x=query(collection(db, "bloodvalues"), where ("uid", "==", uid));
-const unsubscribe=onSnapshot(x,(QuerySnapshot)=>QuerySnapshot.forEach((doc)=>{userValues.push(doc.data());}));
+useEffect(()=>{const unsubscribe=onSnapshot(x,(QuerySnapshot)=>QuerySnapshot.forEach((doc)=>{userValues.push(doc.data());}),x)});
 };
 
 //Edit values by valueid(U in CRUD)(TBD)
