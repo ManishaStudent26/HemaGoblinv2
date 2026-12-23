@@ -56,10 +56,13 @@ useEffect(()=>{
     const unsubscribe=onSnapshot(x,(QuerySnapshot)=>
         {const valuecollection=[]
         QuerySnapshot.forEach((doc)=>{
-        valuecollection.push(doc.data());})
-        setUserValues(valuecollection)
-},[uid]);
+        valuecollection.push({doc.id,...doc.data()});})
+        setUserValues(valuecollection)}
+    )
+    return()=>unsubscribe();
 
+},[uid]);
+return userValues
 };
 
 //Edit values by valueid(U in CRUD)(TBD)
