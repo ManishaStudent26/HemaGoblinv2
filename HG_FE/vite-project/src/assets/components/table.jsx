@@ -1,7 +1,7 @@
 import Box from '@mui/material/Box';
 import { DataGrid} from '@mui/x-data-grid';
 
-export default function TableView(dataCollection){
+export default function TableView({dataCollection}){
 const columns =[
     {field:'id', headerName:'ID', width:90},
     {field:'testdate',
