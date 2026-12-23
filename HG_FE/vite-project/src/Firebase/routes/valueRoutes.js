@@ -1,5 +1,5 @@
 import {db} from "../firebaseauth"
-import { doc, addDoc, getDocs, getDoc, collection, query, QuerySnapshot} from "firebase/firestore"
+import { doc, addDoc, getDoc, collection, query, deleteDoc, onSnapshot, QuerySnapshot} from "firebase/firestore"
 import { useState, useEffect } from "react";
 
 //Adding value(C in CRUD)
@@ -52,9 +52,13 @@ return baseValue}
 export async function getValuesbyUser(uid){
 
 const x=query(collection(db, "bloodvalues"), where ("uid", "==", uid));
-const userValues=await getDocs(x);
-return userValues
-}
+const unsubscribe=onSnapshot(x,(QuerySnapshot)=>{
+const userValues=[];
+QuerySnapshot.forEach((doc)=>{userValues.push(doc.data().name);
+
+});
+return userValues;
+});}
 
 //Edit values by valueid(U in CRUD)(TBD)
 
