@@ -55,8 +55,10 @@ useEffect(()=>{
     const x=query(collection(db, "bloodvalues"), where ("uid", "==", uid));
 const unsubscribe=onSnapshot(x,(QuerySnapshot)=>QuerySnapshot.forEach((doc)=>{
     const valuecollection=[]
-    valuecollection.push(doc.data());}),uid)});
-setUserValues(valuecollection)
+    valuecollection.push(doc.data());}),uid)
+    setUserValues(valuecollection)
+});
+
 };
 
 //Edit values by valueid(U in CRUD)(TBD)
