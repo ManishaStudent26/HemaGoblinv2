@@ -33,7 +33,7 @@ export default function ValueForm(uid)
     <container>
   
     <form onSubmit={handleSubmit} id="value-form">    
-    <LocalizationProvider dateAdapter={AdapterDayjs}><DateField required label="Testdate" name="testdate" type="date" required:true/></LocalizationProvider>
+    <LocalizationProvider dateAdapter={AdapterDayjs}><DateField required label="Testdate" name="testdate" type="date" required:true form="YYYY-MM-DD"/></LocalizationProvider>
     <TextField
             select      
             label="Valuetype"
