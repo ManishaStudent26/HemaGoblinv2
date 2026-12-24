@@ -1,15 +1,22 @@
 import Box from '@mui/material/Box';
 import { DataGrid} from '@mui/x-data-grid';
 import dayjs from 'dayjs';
+import localizedFormat from 'dayjs/plugin/localizedFormat' 
+
+dayjs.extend(localizedFormat);
+
 
 export default function TableView({dataCollection}){
+
 const columns =[
-    {field:'id', headerName:'ID', width:90},
+  
+    {field:'id', headerName:'ID', width:200},
     {field:'testdate',
     headerName:'Date',
     type:'date',
-    width:90,
-  valueGetter:(value)=>dayjs(value.toDate()).format('ll')},
+    width:130,
+  valueGetter:(value)=>value.toDate(),
+  valueFormatter:value=>dayjs(value).format('ll')},
     {field:'valuetype',
     headerName:'Valuetype',
     width:90},
