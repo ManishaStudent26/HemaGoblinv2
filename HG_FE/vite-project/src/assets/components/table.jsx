@@ -1,5 +1,6 @@
 import Box from '@mui/material/Box';
 import { DataGrid} from '@mui/x-data-grid';
+import dayjs from 'dayjs';
 
 export default function TableView({dataCollection}){
 const columns =[
@@ -8,7 +9,7 @@ const columns =[
     headerName:'Date',
     type:'date',
     width:90,
-  valueGetter:(value)=>value.toDate()},
+  valueGetter:(value)=>dayjs(value.toDate()).format('ll')},
     {field:'valuetype',
     headerName:'Valuetype',
     width:90},
