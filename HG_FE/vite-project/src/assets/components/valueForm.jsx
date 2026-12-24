@@ -9,6 +9,7 @@ import { useTheme } from '@mui/material/styles';
 import { useState, useEffect } from 'react';
 import { getBase } from '../../Firebase/routes/valueRoutes';
 import InputAdornment from '@mui/material/InputAdornment';
+import dayjs from 'dayjs';
 
 export default function ValueForm(uid)
 {
@@ -20,7 +21,7 @@ export default function ValueForm(uid)
             event.preventDefault();
             const formData=new FormData(event.currentTarget)
             const formJson = Object.fromEntries(formData.entries());
-            const saveValue=await NewValue(uid,daysjs(formJson.testdate).toDate(), formJson.valuetype, formJson.value);
+            const saveValue=await NewValue(uid,dayjs(formJson.testdate).toDate(), formJson.valuetype, formJson.value);
                if (saveValue.success==true){console.log("Value saved: to  be replaced with alert")
                     }
               else
@@ -33,7 +34,7 @@ export default function ValueForm(uid)
     <container>
   
     <form onSubmit={handleSubmit} id="value-form">    
-    <LocalizationProvider dateAdapter={AdapterDayjs}><DateField required label="Testdate" name="testdate" type="date" required:true form="YYYY-MM-DD"/></LocalizationProvider>
+    <LocalizationProvider required dateAdapter={AdapterDayjs}><DateField required label="Testdate" name="testdate" type="date" form="YYYY-MM-DD"/></LocalizationProvider>
     <TextField
             select      
             label="Valuetype"
