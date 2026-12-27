@@ -68,3 +68,18 @@ return userValues
 //Edit values by valueid(U in CRUD)(TBD)
 
 //Delete values by valueid(D in CRUD)(TBD)
+export async function delValueByID(id)
+{
+    try{
+        const deleteValue= await deleteDoc(doc(db, "bloodvalues", id));
+        console.log("Value deleted")
+        return {success:true};
+    }
+    catch
+    (e){
+        console.error("Error delete value from Firestore:", e)
+        return {success:false} }
+}
+
+
+//Delete by uid(D in CRUD)

@@ -2,7 +2,8 @@ import Box from '@mui/material/Box';
 import { DataGrid} from '@mui/x-data-grid';
 import dayjs from 'dayjs';
 import localizedFormat from 'dayjs/plugin/localizedFormat' 
-
+import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
 dayjs.extend(localizedFormat);
 
 
@@ -22,7 +23,22 @@ const columns =[
     width:90},
     {field:'value',
         headerName:"Amount",width:90}
+    {field:'In Range'
+      type:'singleSelect'
+    }
 ]
+
+const ActionHandlersContext = React.createContext({
+  deleteUser: () => {},
+  toggleAdmin: () => {},
+  duplicateUser: () => {},
+});
+
+function ActionsCell(props) {
+  const { deleteUser, toggleAdmin, duplicateUser } =
+    React.useContext(ActionHandlersContext);
+
+
 const rows=dataCollection
 
 return(
