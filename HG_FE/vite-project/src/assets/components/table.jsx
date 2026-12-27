@@ -1,9 +1,11 @@
 import Box from '@mui/material/Box';
-import { DataGrid} from '@mui/x-data-grid';
+import { DataGrid, GridActionsCell} from '@mui/x-data-grid';
 import dayjs from 'dayjs';
 import localizedFormat from 'dayjs/plugin/localizedFormat' 
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
+import { createContext, useContext } from 'react';
+import { delValueByID } from '../../Firebase/routes/valueRoutes';
 dayjs.extend(localizedFormat);
 
 
@@ -22,22 +24,37 @@ const columns =[
     headerName:'Valuetype',
     width:90},
     {field:'value',
-        headerName:"Amount",width:90}
-    {field:'In Range'
-      type:'singleSelect'
-    }
+        headerName:"Amount",width:90},
+      {field:"In Range"},
+      {field:'actions',
+        type:'actions',
+        width:80,
+        renderCell:(params)=><ActionsCell{...params}/>
+      }
 ]
 
-const ActionHandlersContext = React.createContext({
+const ActionHandlersContext = createContext({
   deleteUser: () => {},
-  toggleAdmin: () => {},
-  duplicateUser: () => {},
+  toggleEdit: () => {}
 });
 
 function ActionsCell(props) {
-  const { deleteUser, toggleAdmin, duplicateUser } =
-    React.useContext(ActionHandlersContext);
+  const { deleteUser, toggleEdit} =
+    useContext(ActionHandlersContext);
 
+  return(
+    <GridActionsCell{...props}>
+    <GridActionCellItem
+    icon={<DeleteIcon/>}
+    label="Delete"
+    onClick={()=>delValueByID(props.id)}/>
+    <GridActionCellItem
+    icon={<EditIcon/>}
+    label="Edit"
+    onClick={()=>editValue(props.id)}/>
+    </GridActionsCell>
+  )
+}
 
 const rows=dataCollection
 
