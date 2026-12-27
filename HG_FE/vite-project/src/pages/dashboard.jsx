@@ -73,6 +73,7 @@ return(
       <Tab icon={<TableViewSharpIcon />} label="TABLE VIEW" {...a11yProps(0)} />
       <Tab icon={<AutoGraphSharpIcon />} label="GRAPH VIEW"{...a11yProps(1)} />
       <Tab icon={<AddSharpIcon/>} label="ADD VALUES" {...a11yProps(2)} />
+      <Tab icon={<Badge badgeContent={2}> <AlertIcon/></Badge>} label="ALERTS"{...a11yProps(3)}/>
     </Tabs>
     <TabPanel value={value} index={0}>
         <TableView dataCollection={dataCollection}/>
@@ -83,6 +84,10 @@ return(
       <TabPanel value={value} index={2}>
         <ValueForm uid={currentUser?.uid}></ValueForm>
         </TabPanel>
+      <TabPanel value={value} index={3}>
+        Alerts will go here
+      </TabPanel>
+      
     </Container>
 );
 
