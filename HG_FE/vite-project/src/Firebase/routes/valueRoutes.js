@@ -1,5 +1,5 @@
 import {db} from "../firebaseauth"
-import { doc, addDoc, getDoc, collection, query, deleteDoc, onSnapshot, QuerySnapshot, where} from "firebase/firestore"
+import { doc, addDoc, getDoc, collection, query, deleteDoc, updateDoc, onSnapshot, QuerySnapshot, where} from "firebase/firestore"
 import { useState, useEffect } from "react";
 
 //Adding value(C in CRUD)
@@ -66,6 +66,19 @@ return userValues
 };
 
 //Edit values by valueid(U in CRUD)(TBD)
+export async function updateValue(id, updateField, updateContent){
+   
+    try{
+    const updateRef =doc(db, "bloodvalues", id);
+    const updateValueField= await updateDoc(updateRef,{[updateField]: updateContent})
+    console.log("Value updated")
+        return {success:true};
+    }
+    catch
+    (e){
+        console.error("Error updating value in Firestore:", e)
+        return {success:false} }
+}
 
 //Delete values by valueid(D in CRUD)(TBD)
 export async function delValueByID(id)
