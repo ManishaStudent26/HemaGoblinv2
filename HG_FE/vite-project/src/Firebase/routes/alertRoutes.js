@@ -1,10 +1,8 @@
 import { getBase } from "./valueRoutes";
 import { db} from "../firebaseauth";
-import { addDoc } from "firebase/firestore";
+import { addDoc, getCountFromServer } from "firebase/firestore";
 import dayjs from "dayjs";
-//1.Function for Min & Max
-//1.1 If value for this valuetype<MIN write message valuetype is too low
-//1.2 Elif value for this valuetype>Max write message valuetype is too high
+
 async function newAlert(uid, message){
     try{
         const valueRef= await addDoc(collection(db, "alerts"),{
@@ -22,9 +20,20 @@ async function newAlert(uid, message){
 
 }
 
+async function valueCount(uid, valuetype)
+{const y=query(collection(db, "bloodvalues"),
+where("uid","==", uid),
+where("valuetype","==", valuetype),);
+const snapshot=getCountFromServer(y)
+const valuesCounted=(await snapshot).data().count
+return valuesCounted
+}
+//1.Function for Min & Max
+//1.1 If value for this valuetype<MIN write message valuetype is too low
+//1.2 Elif value for this valuetype>Max write message valuetype is too high
 export async function checkAnomoly(valuetype, amount, uid, testdate){
-const date = tableBodyClasses.toDate
 const baseValues=getBase(valuetype)
+const count= valueCount(uid, valuetype).valuesCounted
 const anomalyDate=dayjs(testdate).format('ll')
 if(amount<baseValues.min){
 const alertmessage1="Your"+valuetype + "on"+ anomalyDate + "was lower than the minimum of" +baseValues.min+baseValues.measurement+" recommended. Please reach out to your GP to see if any actions need to be taken" ;
@@ -33,7 +42,11 @@ else if(amount>baseValues.max){
 const alertmessage2="Your"+valuetype + "on"+ anomalyDate + "was higher than the maximum of" +baseValues.max +baseValues.measurement+" recommended. Please reach out to your GP to see if any actions need to be taken" ;
 create= await newAlert(uid, alertmessage2)}
 else{console.log("Value is in range")}
-
+if (count>=3){
+if (testdate<lastdate){}
+else{console.log("Valu}t value")}
+}
+else{console.log("No enough values recorded to indicate a consistent decrease or increase")}
 }
 
 //2.Consistent decrease/increase minimum of 3 values including new value

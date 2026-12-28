@@ -93,6 +93,4 @@ export async function delValueByID(id)
         console.error("Error delete value from Firestore:", e)
         return {success:false} }
 }
-
-
 //Delete by uid(D in CRUD)
