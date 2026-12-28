@@ -89,6 +89,28 @@ else{console.log("Values is not the last recoded value. Consistent decrease and 
 else{console.log("No enough values recorded to indicate a consistent decrease or increase")}
 }
 
+export async function getAlerts(uid)
+{
+    const[userAlerts, setUserAlerts]=useState([])
+    useEffect(()=>{
+        const x=query(collection(db, "alerts"), where ("uid", "==", uid));
+        const unsubscribe=onSnapshot(x,(QuerySnapshot)=>
+            {const valuecollection=[]
+            QuerySnapshot.forEach((doc)=>{
+            valuecollection.push({id:doc.id,...doc.data()});})
+            setUserAlerts(valuecollection)}
+        )
+        return()=>unsubscribe();
+    
+    },[uid]);
+    return userAlerts
+    };
+
+export async function updateRead(id){
+
+}
+
+
 //2.Consistent decrease/increase minimum of 3 values including new value
 //2.1 if number of values of this type is over 3 or more-
 ///2.1.1 for eGFR & Lithium check if consistent decrease-> message for consistent decrease
