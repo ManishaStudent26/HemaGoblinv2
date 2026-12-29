@@ -57,7 +57,7 @@ else{console.log("Value is in range")}
 if (count>=3){
     const threevalues=await getThreeValues(uid, valuetype)
     const unixtoDate=(threevalues[0].testdate).toDate()
-    const lastdateinll=dayjs(unixtoDate.format('ll'))
+    const lastdateinll=dayjs(unixtoDate).format('ll')
 if (anomalyDate==lastdateinll){
     if(valuetype=="eGFR"){
         if(threevalues[2].value>threevalues[1].value && threevalues[1].value>threevalues[0].value){
