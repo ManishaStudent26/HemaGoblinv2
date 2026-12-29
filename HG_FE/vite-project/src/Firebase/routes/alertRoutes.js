@@ -56,13 +56,13 @@ const alertmessage2="Your "+valuetype + " on"+ anomalyDate + "was higher than th
 create= await newAlert(uid, alertmessage2)}
 else{console.log("Value is in range")}
 if (count>=3){
-    getThreeValues(uid, valuetype)
+    await getThreeValues(uid, valuetype)
     const lastdateinll=dayjs(threevalues[2].testdate).format('ll')
 if (anomalyDate==lastdateinll){
     if(valuetype=="eGFR"){
         if(threevalues[0].amount>threevalues[1].amount && [1].amount>threevalues[2].amount){
             const alertmessage3="As per the "+ anomalyDate+ " eGFR is showing a consistent decreasing trend which could be a bad indicator for your health. It is recommended to discuss this with your GP to see if any action is needed.";
-            create=await newAlert(uid,alertmessage3)
+          await newAlert(uid,alertmessage3)
         }
         //consistent decrease
         else{console.log("No unusual decrease for the new eGFR value")}
