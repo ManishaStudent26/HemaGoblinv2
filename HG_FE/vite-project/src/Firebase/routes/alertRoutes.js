@@ -71,17 +71,17 @@ if (testdate<valueIndex[2].testdate){
     {//consistent decrease & increase
         if (valueIndex[0].amount>valueIndex[1].amount && valueIndex[1].amount>valueIndex[2].amount){
             const alertmessage4="As per the "+ anomalyDate+ " Lithium is showing a consistent decreasing trend which could be a bad indicator for your health. It is recommended to discuss this with your GP to see if any action is needed.";
-            create=await newAlert(uid,alertmessage4)
+            await newAlert(uid,alertmessage4)
         }
         else if(valueIndex[0].amount<valueIndex[1].amount && valueIndex[1].amount<valueIndex[2].amount){
              const alertmessage5="As per the "+ anomalyDate+ " Lithium is showing a consistent increasing trend which could be a bad indicator for your health. It is recommended to discuss this with your GP to see if any action is needed.";
-            create=await newAlert(uid,alertmessage5)
+            await newAlert(uid,alertmessage5)
         }
         else{console.log("No unusual increase or decrease for the new Lithium value")}
     }
     else if(valueIndex[0].amount<valueIndex[1].amount && valueIndex[1].amount<valueIndex[2].amount){
         const alertmessage6="As per the "+ anomalyDate+ " "+ valuetype+ " is showing a consistent increasing trend which could be a bad indicator for your health. It is recommended to discuss this with your GP to see if any action is needed."
-        create=await newAlert(uid,alertmessage6)}
+        await newAlert(uid,alertmessage6)}
     else{console.log("No unsual increase in new "+valuetype+ "value")}
 }
 else{console.log("Values is not the last recoded value. Consistent decrease and increase are not calculated")}
