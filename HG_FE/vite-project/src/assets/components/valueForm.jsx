@@ -29,7 +29,7 @@ export default function ValueForm(uid)
               {return { success: false, error: e.message }
 
               }
-            const createAlerts=checkAnomoly(formJson.valuetype, Number(formJson.value), uid, baseresult.min, baseresult.max, baseresult.measurement);
+            const createAlerts= await checkAnomoly(formJson.valuetype, Number(formJson.value), uid, dayjs(formJson.testdate).toDate(),aseresult.min, baseresult.max, baseresult.measurement);
             if (createAlerts.success==true){console.log("New Values have been checked for alerts")}
               else
               {return { success: false, error: e.message }
