@@ -26,10 +26,10 @@ export default function ValueForm({uid})
                if (saveValue.success==true){console.log("Value saved: to  be replaced with alert")
                     }
               else
-              {return { success: false, error: e.message }
+              {return { success: false, error: "Value did not save. Please try again" }
 
               }
-            const createAlerts= await checkAnomoly(formJson.valuetype, Number(formJson.value), uid, dayjs(formJson.testdate).toDate(),aseresult.min, baseresult.max, baseresult.measurement);
+            const createAlerts= await checkAnomoly(formJson.valuetype, Number(formJson.value), uid, dayjs(formJson.testdate).toDate(),baseresult.min, baseresult.max, baseresult.measurement);
         }
       const baseresult=getBase(selectedValue)
     return(
