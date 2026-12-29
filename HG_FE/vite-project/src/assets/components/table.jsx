@@ -3,22 +3,14 @@ import { DataGrid, GridActionsCell, GridCellEditStopReasons} from '@mui/x-data-g
 import dayjs from 'dayjs';
 import localizedFormat from 'dayjs/plugin/localizedFormat' 
 import DeleteIcon from '@mui/icons-material/Delete';
-import EditIcon from '@mui/icons-material/Edit';
-import { createContext, useContext } from 'react';
-import { delValueByID } from '../../Firebase/routes/valueRoutes';
+import { delValueByID, updateValue } from '../../Firebase/routes/valueRoutes';
 dayjs.extend(localizedFormat);
 
-function ActionsCell(props) { 
-  return(
-    <GridActionsCell{...props}>
     
    {/*} <GridActionCellItem
     icon={<EditIcon/>}/
     label="Edit"
   onClick={()=>editValue(//props.id)}/>*/}
-    </GridActionsCell>
-  )
-};
 
 export default function TableView({dataCollection}){
 const columns =[
@@ -29,13 +21,15 @@ const columns =[
     type:'date',
     width:130,
   valueGetter:(value)=>value.toDate(),
-  valueFormatter:value=>dayjs(value).format('ll')},
+  valueFormatter:value=>dayjs(value).format('ll'),
+  editable: true},
     {field:'valuetype',
     headerName:'Valuetype',
     width:90},
     {field:'value',
         headerName:"Amount",width:90,
-              type:'number'},
+              type:'number',
+            editable:true},
       {field:'actions',
         type:'actions',
         width:80,
@@ -43,7 +37,7 @@ const columns =[
           <GridActionsCellItem
     icon={<DeleteIcon/>}
     label="Delete"
-    onClick={delValueByID(params.id)}/>
+    onClick={()=>delValueByID(params.id)}/>
         ]
       }
 ]
@@ -57,6 +51,13 @@ return(
       <DataGrid
         rows={rows}
         columns={columns}
+        processRowUpdate={(updatedRow, originalRow) =>
+        { if (updatedRow.value!=originalRow.value){updateValue(updatedRow.id, 'value', updatedRow.value)}
+        else if (updatedRow.date!=originalRow.date){
+      updateValue(updatedRow.date, 'testdate', updatedRow.date)
+        }
+      else{console.log("Nothing to change")}}}
+  onProcessRowUpdateError={handleProcessRowUpdateError}
         initialState={{
           pagination: {
             paginationModel: {
