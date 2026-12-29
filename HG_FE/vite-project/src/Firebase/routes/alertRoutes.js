@@ -45,7 +45,7 @@ return threevalues
 //1.1 If value for this valuetype<MIN write message valuetype is too low
 //1.2 Elif value for this valuetype>Max write message valuetype is too high
 export async function checkAnomoly(valuetype, amount, uid, testdate, min, max){
-const count= valueCount(uid, valuetype).valuesCounted
+const count= valueCount(uid, valuetype)
 const anomalyDate=dayjs(testdate).format('ll')
 if(amount<min){
 const alertmessage1="Your "+valuetype + " on"+ anomalyDate + "was lower than the minimum of" +baseValues.min+baseValues.measurement+" recommended. Please reach out to your GP to see if any actions need to be taken" ;
@@ -56,7 +56,8 @@ await newAlert(uid, alertmessage2)}
 else{console.log("Value is in range")}
 if (count>=3){
     const threevalues=await getThreeValues(uid, valuetype)
-    const lastdateinll=dayjs(threevalues[2].testdate).format('ll')
+    const unixtoDate=(threevalues[2].testdate).toDate()
+    const lastdateinll=dayjs(unixtoDate.format('ll'))
 if (anomalyDate==lastdateinll){
     if(valuetype=="eGFR"){
         if(threevalues[0].amount>threevalues[1].amount && threevalues[1].amount>threevalues[2].amount){
