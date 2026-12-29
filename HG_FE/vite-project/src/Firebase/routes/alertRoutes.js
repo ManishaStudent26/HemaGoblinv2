@@ -50,17 +50,17 @@ const count= valueCount(uid, valuetype).valuesCounted
 const anomalyDate=dayjs(testdate).format('ll')
 if(amount<baseValues.min){
 const alertmessage1="Your "+valuetype + " on"+ anomalyDate + "was lower than the minimum of" +baseValues.min+baseValues.measurement+" recommended. Please reach out to your GP to see if any actions need to be taken" ;
-create= await newAlert(uid, alertmessage1)}
+await newAlert(uid, alertmessage1)}
 else if(amount>baseValues.max){
 const alertmessage2="Your "+valuetype + " on"+ anomalyDate + "was higher than the maximum of" +baseValues.max +baseValues.measurement+" recommended. Please reach out to your GP to see if any actions need to be taken" ;
-create= await newAlert(uid, alertmessage2)}
+await newAlert(uid, alertmessage2)}
 else{console.log("Value is in range")}
 if (count>=3){
     const threevalues=await getThreeValues(uid, valuetype)
     const lastdateinll=dayjs(threevalues[2].testdate).format('ll')
 if (anomalyDate==lastdateinll){
     if(valuetype=="eGFR"){
-        if(threevalues[0].amount>threevalues[1].amount && [1].amount>threevalues[2].amount){
+        if(threevalues[0].amount>threevalues[1].amount && threevalues[1].amount>threevalues[2].amount){
             const alertmessage3="As per the "+ anomalyDate+ " eGFR is showing a consistent decreasing trend which could be a bad indicator for your health. It is recommended to discuss this with your GP to see if any action is needed.";
           await newAlert(uid,alertmessage3)
         }
