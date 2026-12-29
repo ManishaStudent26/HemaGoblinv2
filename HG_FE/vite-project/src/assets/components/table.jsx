@@ -1,5 +1,5 @@
 import Box from '@mui/material/Box';
-import { DataGrid, GridActionsCell} from '@mui/x-data-grid';
+import { DataGrid, GridActionsCell, GridCellEditStopReasons} from '@mui/x-data-grid';
 import dayjs from 'dayjs';
 import localizedFormat from 'dayjs/plugin/localizedFormat' 
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -8,9 +8,19 @@ import { createContext, useContext } from 'react';
 import { delValueByID } from '../../Firebase/routes/valueRoutes';
 dayjs.extend(localizedFormat);
 
+function ActionsCell(props) { 
+  return(
+    <GridActionsCell{...props}>
+    
+   {/*} <GridActionCellItem
+    icon={<EditIcon/>}/
+    label="Edit"
+  onClick={()=>editValue(//props.id)}/>*/}
+    </GridActionsCell>
+  )
+};
 
 export default function TableView({dataCollection}){
-
 const columns =[
   
     {field:'id', headerName:'ID', width:200},
@@ -24,37 +34,21 @@ const columns =[
     headerName:'Valuetype',
     width:90},
     {field:'value',
-        headerName:"Amount",width:90},
-      {field:"In Range"},
+        headerName:"Amount",width:90,
+              type:'number'},
       {field:'actions',
         type:'actions',
         width:80,
-        renderCell:(params)=><ActionsCell{...params}/>
+        getActions:(params)=>[
+          <GridActionsCellItem
+    icon={<DeleteIcon/>}
+    label="Delete"
+    onClick={delValueByID(params.id)}/>
+        ]
       }
 ]
 
-const ActionHandlersContext = createContext({
-  deleteUser: () => {},
-  toggleEdit: () => {}
-});
-
-function ActionsCell(props) {
-  const { deleteUser, toggleEdit} =
-    useContext(ActionHandlersContext);
-
-  return(
-    <GridActionsCell{...props}>
-    <GridActionCellItem
-    icon={<DeleteIcon/>}
-    label="Delete"
-    onClick={()=>delValueByID(props.id)}/>
-    <GridActionCellItem
-    icon={<EditIcon/>}
-    label="Edit"
-    onClick={()=>editValue(props.id)}/>
-    </GridActionsCell>
-  )
-}
+  
 
 const rows=dataCollection
 
