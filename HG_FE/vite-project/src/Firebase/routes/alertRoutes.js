@@ -31,7 +31,6 @@ return valuesCounted
 }
 
 async function getThreeValues(uid, valuetype){
-const[valueIndex, setValueIndex]=useState([])
     const z=query(collection(db, "bloodvalues"), where("uid","==", uid),
 where("valuetype","==", valuetype),orderBy("testdate"), limit(3));
 
@@ -39,7 +38,7 @@ const QuerySnapshot=await getDocs(z);
  const threevalues=[]
 QuerySnapshot.forEach((doc)=>{
    threevalues.push({id:doc.id,...doc.data()})
-   setValueIndex(threevalues)
+   return threevalues
 })
 }
 //1.Function for Min & Max
@@ -58,9 +57,10 @@ create= await newAlert(uid, alertmessage2)}
 else{console.log("Value is in range")}
 if (count>=3){
     getThreeValues(uid, valuetype)
-if (testdate<valueIndex[2].testdate){
+    const lastdateinll=dayjs(threevalues[2].testdate).format('ll')
+if (anomalyDate==lastdateinll){
     if(valuetype=="eGFR"){
-        if(valueIndex[0].amount>valueIndex[1].amount && valueIndex[1].amount>valueIndex[2].amount){
+        if(threevalues[0].amount>threevalues[1].amount && [1].amount>threevalues[2].amount){
             const alertmessage3="As per the "+ anomalyDate+ " eGFR is showing a consistent decreasing trend which could be a bad indicator for your health. It is recommended to discuss this with your GP to see if any action is needed.";
             create=await newAlert(uid,alertmessage3)
         }
@@ -69,20 +69,20 @@ if (testdate<valueIndex[2].testdate){
     }
     else if(valuetype=="Lithium")
     {//consistent decrease & increase
-        if (valueIndex[0].amount>valueIndex[1].amount && valueIndex[1].amount>valueIndex[2].amount){
+        if (threevalues[0].amount>threevalues[1].amount && threevalues[1].amount>threevalues[2].amount){
             const alertmessage4="As per the "+ anomalyDate+ " Lithium is showing a consistent decreasing trend which could be a bad indicator for your health. It is recommended to discuss this with your GP to see if any action is needed.";
             await newAlert(uid,alertmessage4)
         }
-        else if(valueIndex[0].amount<valueIndex[1].amount && valueIndex[1].amount<valueIndex[2].amount){
+        else if(threevalues[0].amount<threevalues[1].amount && threevalues[1].amount<threevalues[2].amount){
              const alertmessage5="As per the "+ anomalyDate+ " Lithium is showing a consistent increasing trend which could be a bad indicator for your health. It is recommended to discuss this with your GP to see if any action is needed.";
             await newAlert(uid,alertmessage5)
         }
         else{console.log("No unusual increase or decrease for the new Lithium value")}
     }
-    else if(valueIndex[0].amount<valueIndex[1].amount && valueIndex[1].amount<valueIndex[2].amount){
+    else if(threevalues[0].amount<threevalues[1].amount && threevalues[1].amount<threevalues[2].amount){
         const alertmessage6="As per the "+ anomalyDate+ " "+ valuetype+ " is showing a consistent increasing trend which could be a bad indicator for your health. It is recommended to discuss this with your GP to see if any action is needed."
         await newAlert(uid,alertmessage6)}
-    else{console.log("No unsual increase in new "+valuetype+ "value")}
+    else{console.log("No unsual increase in new "+valuetype+ " value")}
 }
 else{console.log("Values is not the last recoded value. Consistent decrease and increase are not calculated")}
 }
