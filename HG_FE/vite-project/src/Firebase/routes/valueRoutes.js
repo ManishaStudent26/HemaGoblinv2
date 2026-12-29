@@ -3,7 +3,7 @@ import { doc, addDoc, getDoc, collection, query, deleteDoc, updateDoc, onSnapsho
 import { useState, useEffect } from "react";
 
 //Adding value(C in CRUD)
-export async function NewValue({uid}, testdate, valuetype,value){
+export async function NewValue(uid, testdate, valuetype,value){
 
     try{
         const valueRef= await addDoc(collection(db, "bloodvalues"),{
