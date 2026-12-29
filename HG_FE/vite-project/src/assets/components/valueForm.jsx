@@ -10,6 +10,7 @@ import { useState, useEffect } from 'react';
 import { getBase } from '../../Firebase/routes/valueRoutes';
 import InputAdornment from '@mui/material/InputAdornment';
 import dayjs from 'dayjs';
+import { checkAnomoly } from '../../Firebase/routes/alertRoutes';
 
 export default function ValueForm(uid)
 {
@@ -21,13 +22,17 @@ export default function ValueForm(uid)
             event.preventDefault();
             const formData=new FormData(event.currentTarget)
             const formJson = Object.fromEntries(formData.entries());
-            const saveValue=await NewValue(uid,dayjs(formJson.testdate).toDate(), formJson.valuetype, formJson.value);
+            const saveValue=await NewValue(uid,dayjs(formJson.testdate).toDate(), formJson.valuetype, Number(formJson.value));
                if (saveValue.success==true){console.log("Value saved: to  be replaced with alert")
                     }
               else
               {return { success: false, error: e.message }
 
               }
+            const createAlerts=checkAnomoly(formJson.valuetype, Number(formJson.value), uid, baseresult.min, baseresult.max, baseresult.measurement);
+            if (createAlerts.success==true){console.log("New Values have been checked for alerts")}
+              else
+              {return { success: false, error: e.message }
         }
       const baseresult=getBase(selectedValue)
     return(
