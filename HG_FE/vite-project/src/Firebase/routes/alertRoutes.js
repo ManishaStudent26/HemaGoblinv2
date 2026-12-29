@@ -86,10 +86,10 @@ if (anomalyDate==lastdateinll){
 }
 else{console.log("Values is not the last recoded value. Consistent decrease and increase are not calculated")}
 }
-else{console.log("No enough values recorded to indicate a consistent decrease or increase")}
+else{console.log("No enough values recorded to indicate a consistent decrease or increase")};
 }
 
-export async function getAlerts(uid)
+export async function useAlerts(uid)
 {
     const[userAlerts, setUserAlerts]=useState([])
     useEffect(()=>{
