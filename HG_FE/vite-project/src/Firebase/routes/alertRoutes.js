@@ -60,7 +60,7 @@ if (count>=3){
     const lastdateinll=dayjs(unixtoDate.format('ll'))
 if (anomalyDate==lastdateinll){
     if(valuetype=="eGFR"){
-        if(threevalues[0].amount>threevalues[1].amount && threevalues[1].amount>threevalues[2].amount){
+        if(threevalues[0].value>threevalues[1].value && threevalues[1].value>threevalues[2].value){
             const alertmessage3="As per the "+ anomalyDate+ " eGFR is showing a consistent decreasing trend which could be a bad indicator for your health. It is recommended to discuss this with your GP to see if any action is needed.";
           await newAlert(uid,alertmessage3)
         }
@@ -69,17 +69,17 @@ if (anomalyDate==lastdateinll){
     }
     else if(valuetype=="Lithium")
     {//consistent decrease & increase
-        if (threevalues[0].amount>threevalues[1].amount && threevalues[1].amount>threevalues[2].amount){
+        if (threevalues[0].value>threevalues[1].value && threevalues[1].value>threevalues[2].value){
             const alertmessage4="As per the "+ anomalyDate+ " Lithium is showing a consistent decreasing trend which could be a bad indicator for your health. It is recommended to discuss this with your GP to see if any action is needed.";
             await newAlert(uid,alertmessage4)
         }
-        else if(threevalues[0].amount<threevalues[1].amount && threevalues[1].amount<threevalues[2].amount){
+        else if(threevalues[0].value<threevalues[1].value && threevalues[1].value<threevalues[2].value){
              const alertmessage5="As per the "+ anomalyDate+ " Lithium is showing a consistent increasing trend which could be a bad indicator for your health. It is recommended to discuss this with your GP to see if any action is needed.";
             await newAlert(uid,alertmessage5)
         }
         else{console.log("No unusual increase or decrease for the new Lithium value")}
     }
-    else if(threevalues[0].amount<threevalues[1].amount && threevalues[1].amount<threevalues[2].amount){
+    else if(threevalues[0].value<threevalues[1].value && threevalues[1].value<threevalues[2].value){
         const alertmessage6="As per the "+ anomalyDate+ " "+ valuetype+ " is showing a consistent increasing trend which could be a bad indicator for your health. It is recommended to discuss this with your GP to see if any action is needed."
         await newAlert(uid,alertmessage6)}
     else{console.log("No unsual increase in new "+valuetype+ " value")}
