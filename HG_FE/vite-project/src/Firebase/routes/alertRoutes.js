@@ -32,7 +32,7 @@ return valuesCounted
 
 async function getThreeValues(uid, valuetype){
 const[valueIndex, setValueIndex]=useState([])
-    const z=query(collection, (db, "bloodvalues"), where("uid","==", uid),
+    const z=query(collection(db, "bloodvalues"), where("uid","==", uid),
 where("valuetype","==", valuetype),orderBy("testdate"), limit(3));
 
 const QuerySnapshot=await getDocs(z);
