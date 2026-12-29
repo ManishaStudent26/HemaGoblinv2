@@ -37,9 +37,9 @@ where("valuetype","==", valuetype),orderBy("testdate"), limit(3));
 const QuerySnapshot=await getDocs(z);
  const threevalues=[]
 QuerySnapshot.forEach((doc)=>{
-   threevalues.push({id:doc.id,...doc.data()})
-   return threevalues
-})
+   threevalues.push({id:doc.id,...doc.data()})}
+)
+return threevalues
 }
 //1.Function for Min & Max
 //1.1 If value for this valuetype<MIN write message valuetype is too low
@@ -56,7 +56,7 @@ const alertmessage2="Your "+valuetype + " on"+ anomalyDate + "was higher than th
 create= await newAlert(uid, alertmessage2)}
 else{console.log("Value is in range")}
 if (count>=3){
-    await getThreeValues(uid, valuetype)
+    const threevalues=await getThreeValues(uid, valuetype)
     const lastdateinll=dayjs(threevalues[2].testdate).format('ll')
 if (anomalyDate==lastdateinll){
     if(valuetype=="eGFR"){
