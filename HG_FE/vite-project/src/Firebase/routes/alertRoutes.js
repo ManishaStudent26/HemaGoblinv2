@@ -1,13 +1,16 @@
 
 import { db} from "../firebaseauth";
-import { addDoc, getCountFromServer, orderBy, collection, query, where, getDocs, limit, onSnapshot } from "firebase/firestore";
+import { addDoc, getCountFromServer, orderBy, collection, query, where, getDocs, limit, onSnapshot, Timestamp} from "firebase/firestore";
 import dayjs from "dayjs";
 import { useState, useEffect } from "react";
 
-async function newAlert(uid, message){
+async function newAlert(uid, valuetype, message){
     try{
+        const date= static now(): Timestamp;
         const valueRef= await addDoc(collection(db, "alerts"),{
             uid:uid,
+            messagedate:date,
+            valuetype: valuetype,
             message: message,
             read:false
         });
