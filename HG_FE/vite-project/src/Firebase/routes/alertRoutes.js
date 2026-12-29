@@ -1,8 +1,8 @@
 import { getBase } from "./valueRoutes";
 import { db} from "../firebaseauth";
-import { addDoc, getCountFromServer, orderBy } from "firebase/firestore";
+import { addDoc, getCountFromServer, orderBy, collection, query, where, getDocs, limit, onSnapshot } from "firebase/firestore";
 import dayjs from "dayjs";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 async function newAlert(uid, message){
     try{
