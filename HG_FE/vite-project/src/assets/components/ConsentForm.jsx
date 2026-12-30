@@ -61,10 +61,10 @@ const handleReject=async ()=>{await deleteUser(CurrentUser);
     <FormControlLabel required control={<Checkbox checked={agree3} onChange={handleChange} name="agree3"/>} label="I understand I can withdraw my consent at any time by deleting my account, which permanently removes all my data." />
     <FormControlLabel required control={<Checkbox checked={agree4} onChange={handleChange} name="agree4"/>} label="I understand Hema-Goblin does not give medical advice, diagnose conditions or replace my doctor. I should discuss my results and any changes with my doctor." />
     <FormControlLabel required control={<Checkbox checked={agree5} onChange={handleChange} name="agree5"/>} label="I understand the app's trends and warnings depend on the values I enter, and I am responsible for entering them correctly from my lab reports." />
-    <Button onClick={() => {handleAccept}}
+    <Button onClick={handleAccept}
     variant="contained" disabled={[state.agree1, state.agree2, state.agree3, state.agree4, state.agree5].filter((v) => v).length !== 5}>Accept Terms </Button>
-    <Button onClick={()=>{handleLogOut}}variant="outlined">Logout</Button>
-    <Button onClick={()=>{handleReject}}>Reject and delete account</Button>
+    <Button onClick={handleLogOut}variant="outlined">Logout</Button>
+    <Button onClick={handleReject}>Reject and delete account</Button>
     </FormControl>
     </Container>
 )
