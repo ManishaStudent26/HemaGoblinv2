@@ -30,7 +30,8 @@ const handleChange = (event) => {
     });
   };
 
-handleAccept=()=>{setConsent(uid, fullName);};
+
+  handleAccept=()=>{setConsent(uid, fullName);};
 handleLogOut=()=>{LogOut(uid);};
 handleReject=()=>{DeleteUser(uid)};
 
@@ -44,12 +45,22 @@ handleReject=()=>{DeleteUser(uid)};
 
     return(
     <Container><h3>User Agreement</h3>
-    <h6></h6>
+    <h6>Hi {fullName} to use this app you will need to agree with the statements below.</h6>
+    <p></p>
+    <h6>If you are unsure if you want to accept the terms at this time you can log out.</h6>
+    <p></p>
+    <h6>You can also reject the agreement and delete your account.</h6>
+    <FormControl component="fieldset" variant="standard">
     <FormControlLabel required control={<Checkbox checked={agree1} onChange={handleChange} name={agree1}/>} label="I consent to Hema-Goblin storing and processing the blood test results I enter, which are health data, so the app can show my results, graphs and trends."/>
     <FormControlLabel required control={<Checkbox checked={agree2} onChange={handleChange} name={agree2}/>} label="I understand my data is stored securely, is only visible to me, and is not shared with anyone else" />
     <FormControlLabel required control={<Checkbox checked={agree3} onChange={handleChange} name={agree3}/>} label="I understand I can withdraw my consent at any time by deleting my account, which permanently removes all my data." />
     <FormControlLabel required control={<Checkbox checked={agree4} onChange={handleChange} name={agree4}/>} label="I understand Hema-Goblin does not give medical advice, diagnose conditions or replace my doctor. I should discuss my results and any changes with my doctor." />
     <FormControlLabel required control={<Checkbox checked={agree5} onChange={handleChange} name={agree5}/>} label="I understand the app's trends and warnings depend on the values I enter, and I am responsible for entering them correctly from my lab reports." />
+    <Button onClick={() => {handleAccept}}
+    variant="contained" disabled={[agree1, agree2, agree3, agree4, agree5].filter((v) => v).length !== 5}>Accept Terms </Button>
+    <Button onClick={()=>{handleLogOut}}variant="outlined">Logout</Button>
+    <Button onClick={()=>{handleReject}}>Reject and delete account</Button>
+    </FormControl>
     </Container>
 )
 }
