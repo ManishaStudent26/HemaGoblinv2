@@ -15,6 +15,7 @@ import { useAuth } from "../Firebase/authContext";
 import ValueForm from "../assets/components/valueForm";
 import TableView from '../assets/components/table';
 import { getValuesbyUser } from '../Firebase/routes/valueRoutes';
+import { countUnread } from '../Firebase/routes/alertRoutes';
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
 
@@ -60,6 +61,7 @@ const handleChange = (event, newValue) => {
   };
 const [value, setValue] = React.useState(0);
   const userInfo=GetUser(currentUser?.uid)
+  const unreadnr=countUnread(currentUser?.uid)
 
 
 
@@ -73,7 +75,7 @@ return(
       <Tab icon={<TableViewSharpIcon />} label="TABLE VIEW" {...a11yProps(0)} />
       <Tab icon={<AutoGraphSharpIcon />} label="GRAPH VIEW"{...a11yProps(1)} />
       <Tab icon={<AddSharpIcon/>} label="ADD VALUES" {...a11yProps(2)} />
-      <Tab icon={<Badge badgeContent={2}> <AlertIcon/></Badge>} label="ALERTS"{...a11yProps(3)}/>
+      <Tab icon={<Badge badgeContent={unreadnr}> <AlertIcon/></Badge>} label="ALERTS"{...a11yProps(3)}/>
     </Tabs>
     <TabPanel value={value} index={0}>
         <TableView dataCollection={dataCollection}/>
