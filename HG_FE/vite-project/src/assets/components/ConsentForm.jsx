@@ -34,10 +34,10 @@ const handleChange = (event) => {
 
 
 const  handleAccept=async()=>{await setConsent(uid, fullName);};
-const handleLogOut=async()=>{await signOut(uid)
+const handleLogOut=async()=>{await signOut(CurrentUser)
 };
 const handleReject=async ()=>{await deleteUser(CurrentUser);
-    removeUser(uid);
+    await removeUser(uid);
 };
 
     //Title with Users Agreement Form

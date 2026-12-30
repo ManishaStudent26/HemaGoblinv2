@@ -39,7 +39,7 @@ return userinfo;
 
 export async function removeUser(uid){
 try{
-    const deleteUser=await deleteDoc(db, "users",uid)
+    const deleteUser=await deleteDoc(doc(db, "users",uid))
     console.log("User deleted")
     return{success:true}
 }
