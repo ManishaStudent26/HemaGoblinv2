@@ -95,7 +95,7 @@ else{console.log("Values is not the last recoded value. Consistent decrease and 
 else{console.log("No enough values recorded to indicate a consistent decrease or increase")};
 }
 
-export async function useAlerts(uid)
+export function useAlerts(uid)
 {
     const[userAlerts, setUserAlerts]=useState([])
     useEffect(()=>{
