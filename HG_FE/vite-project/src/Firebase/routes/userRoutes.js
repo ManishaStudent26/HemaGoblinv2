@@ -37,4 +37,15 @@ export function GetUser(uid){
 return userinfo;
     }
 
-export function removeUser(){}
+export async function removeUser(uid){
+try{
+    const deleteUser=await deleteDoc(db, "users",uid)
+    console.log("User deleted")
+    return{success:true}
+}
+catch(e){
+  console.error("Error deleting user from Firestore:", e)
+        return {success:false}   
+}
+
+}
