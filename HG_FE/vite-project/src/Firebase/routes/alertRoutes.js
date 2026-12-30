@@ -6,7 +6,7 @@ import { useState, useEffect } from "react";
 
 async function newAlert(uid, valuetype, message){
     try{
-        const date= static now(): Timestamp;
+        const date= Timestamp.now();
         const valueRef= await addDoc(collection(db, "alerts"),{
             uid:uid,
             messagedate:date,
@@ -52,10 +52,10 @@ const count= await valueCount(uid, valuetype)
 const anomalyDate=dayjs(testdate).format('ll')
 if(amount<min){
 const alertmessage1="Your "+valuetype + " on"+ anomalyDate + "was lower than the minimum of" +min+measurement+" recommended. Please reach out to your GP to see if any actions need to be taken" ;
-await newAlert(uid, alertmessage1)}
+await newAlert(uid, valuetype, alertmessage1)}
 else if(amount>max){
 const alertmessage2="Your "+valuetype + " on"+ anomalyDate + "was higher than the maximum of" +max +measurement+" recommended. Please reach out to your GP to see if any actions need to be taken" ;
-await newAlert(uid, alertmessage2)}
+await newAlert(uid, valuetype, alertmessage2)}
 else{console.log("Value is in range")}
 if (count>=3){
     const threevalues=await getThreeValues(uid, valuetype)
@@ -74,17 +74,17 @@ if (anomalyDate==lastdateinll){
     {//consistent decrease & increase
         if (threevalues[2].value>threevalues[1].value && threevalues[1].value>threevalues[0].value){
             const alertmessage4="As per the "+ anomalyDate+ " Lithium is showing a consistent decreasing trend which could be a bad indicator for your health. It is recommended to discuss this with your GP to see if any action is needed.";
-            await newAlert(uid,alertmessage4)
+            await newAlert(uid,valuetype,alertmessage4)
         }
         else if(threevalues[2].value<threevalues[1].value && threevalues[1].value<threevalues[0].value){
              const alertmessage5="As per the "+ anomalyDate+ " Lithium is showing a consistent increasing trend which could be a bad indicator for your health. It is recommended to discuss this with your GP to see if any action is needed.";
-            await newAlert(uid,alertmessage5)
+            await newAlert(uid,valuetype,alertmessage5)
         }
         else{console.log("No unusual increase or decrease for the new Lithium value")}
     }
     else if(threevalues[2].value<threevalues[1].value && threevalues[1].value<threevalues[0].value){
         const alertmessage6="As per the "+ anomalyDate+ " "+ valuetype+ " is showing a consistent increasing trend which could be a bad indicator for your health. It is recommended to discuss this with your GP to see if any action is needed."
-        await newAlert(uid,alertmessage6)}
+        await newAlert(uid,valuetype, alertmessage6)}
     else{console.log("No unsual increase in new "+valuetype+ " value")}
 }
 else{console.log("Values is not the last recoded value. Consistent decrease and increase are not calculated")}
