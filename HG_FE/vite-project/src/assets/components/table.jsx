@@ -6,6 +6,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import { delValueByID, updateValue, getBase } from '../../Firebase/routes/valueRoutes'
 dayjs.extend(localizedFormat);
 
+export default function TableView({dataCollection}){
 const calbase=getBase('Calcium');
 const litbase=getBase('Lithium');
 const tshbase=getBase('TSH');
@@ -13,8 +14,6 @@ const egfrbase=getBase('eGFR');
 const allbase=[calbase, litbase, tshbase, egfrbase]
 function getBasebyID(valuetype,allbase){for(let i=0;i<allbase.length;i++){if(allbase[i].baseid==valuetype){return allbase[i]}}
 }
-
-export default function TableView({dataCollection}){
 const columns =[
   
     {field:'id', headerName:'ID', width:200},
@@ -55,7 +54,7 @@ return(
         columns={columns}
         processRowUpdate={(updatedRow, originalRow) =>
         { if (updatedRow.value!=originalRow.value){
-          const base=getBasebyID(updateRow.valuetype, allbase)
+          const base=getBasebyID(updatedRow.valuetype, allbase)
           if(updatedRow.value<base.hardmax && updatedRow.value>base.hardmin){
           updateValue(updatedRow.id, 'value', updatedRow.value)
         return updatedRow}
