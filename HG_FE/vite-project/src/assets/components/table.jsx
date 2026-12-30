@@ -50,13 +50,19 @@ return(
         { if (updatedRow.value!=originalRow.value){
           const base=getBase(updateRow.valuetype)
           if(updatedRow.value<base.hardmax && updatedRow.value>base.hardmin){
-          updateValue(updatedRow.id, 'value', updatedRow.value)}
-          else{console.log("Value amount not in realistic range")}
+          updateValue(updatedRow.id, 'value', updatedRow.value)
+        return updatedRow}
+          else{console.log("Value amount not in realistic range")
+            return originalRow
+          }
         }
         else if (updatedRow.testdate!=originalRow.testdate){
       updateValue(updatedRow.testdate, 'testdate', updatedRow.testdate)
+        return updatedRow
         }
-      else{console.log("Nothing to change")}}}
+      else{console.log("Nothing to change")
+        return originalRow
+      }}}
       
       initialState={{
           pagination: {
