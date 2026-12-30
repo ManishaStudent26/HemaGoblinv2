@@ -36,7 +36,7 @@ export function getBase(baseid){
     getDoc(doc(db,"basevalues",baseid))
     .then(document => {if (document.exists()){
         setBaseValue({
-            baseid:document.data().id,
+            baseid:document.id,
             min:document.data().min,
             max:document.data().max,
             hardmin:document.data().hardMin,
