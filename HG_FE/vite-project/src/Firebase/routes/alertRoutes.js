@@ -1,6 +1,6 @@
 
 import { db} from "../firebaseauth";
-import { addDoc, getCountFromServer, orderBy, collection, query, where, getDocs, limit, onSnapshot, Timestamp} from "firebase/firestore";
+import { addDoc, getCountFromServer, orderBy, collection, query, where, getDocs, limit, onSnapshot, Timestamp, updateDoc} from "firebase/firestore";
 import dayjs from "dayjs";
 import { useState, useEffect } from "react";
 
@@ -53,10 +53,13 @@ const anomalyDate=dayjs(testdate).format('ll')
 if(amount<min){
 const alertmessage1="Your "+valuetype + " on"+ anomalyDate + "was lower than the minimum of" +min+measurement+" recommended. Please reach out to your GP to see if any actions need to be taken" ;
 await newAlert(uid, valuetype, alertmessage1)}
+
 else if(amount>max){
 const alertmessage2="Your "+valuetype + " on"+ anomalyDate + "was higher than the maximum of" +max +measurement+" recommended. Please reach out to your GP to see if any actions need to be taken" ;
+
 await newAlert(uid, valuetype, alertmessage2)}
 else{console.log("Value is in range")}
+
 if (count>=3){
     const threevalues=await getThreeValues(uid, valuetype)
     const unixtoDate=(threevalues[0].testdate).toDate()
@@ -109,9 +112,18 @@ export async function useAlerts(uid)
     return userAlerts
     };
 
-export async function updateRead(id){
+export async function countUnread(uid){
+const b=query(collection(db,"alerts", where('uid','==',uid), where ('read', '==', false)))
+const snapshot=getCountFromServer(b)
+const unreadcounted=(await snapshot).data().count
+return unreadcounted
+} 
 
-}
+export async function updateRead(id){
+const readref=doc(db, 'alerts', id)
+await updateDoc(readref,{
+    read:true
+})}
 
 
 //2.Consistent decrease/increase minimum of 3 values including new value
