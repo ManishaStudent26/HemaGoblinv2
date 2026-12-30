@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import {db} from "../firebaseauth"
-import { doc, setDoc, getDoc} from "firebase/firestore"
+import { doc, setDoc, getDoc, deleteDoc} from "firebase/firestore"
 
 //Add new user to the data-base
 export async function NewUser(uid, firstname, lastname){

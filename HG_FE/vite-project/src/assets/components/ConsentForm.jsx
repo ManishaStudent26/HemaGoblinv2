@@ -15,6 +15,7 @@ import {useState} from "react";
 import {setConsent} from "../../Firebase/routes/GDPR_Routes"
 import { deleteUser, signOut } from "firebase/auth";
 import { removeUser } from "../../Firebase/routes/userRoutes";
+import {FormControl, FormControlLabel, Checkbox, Button} from "@mui/material"
 
 export function ConsentForm({uid, CurrentUser, fullName}){
 const [state, setState] = useState({
