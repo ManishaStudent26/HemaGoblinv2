@@ -3,14 +3,9 @@ import { DataGrid, GridActionsCellItem} from '@mui/x-data-grid';
 import dayjs from 'dayjs';
 import localizedFormat from 'dayjs/plugin/localizedFormat' 
 import DeleteIcon from '@mui/icons-material/Delete';
-import { delValueByID, updateValue } from '../../Firebase/routes/valueRoutes';
+import { delValueByID, updateValue, getBase } from '../../Firebase/routes/valueRoutes'
 dayjs.extend(localizedFormat);
 
-    
-   {/*} <GridActionCellItem
-    icon={<EditIcon/>}/
-    label="Edit"
-  onClick={()=>editValue(//props.id)}/>*/}
 
 export default function TableView({dataCollection}){
 const columns =[
@@ -52,13 +47,18 @@ return(
         rows={rows}
         columns={columns}
         processRowUpdate={(updatedRow, originalRow) =>
-        { if (updatedRow.value!=originalRow.value){updateValue(updatedRow.id, 'value', updatedRow.value)}
-        else if (updatedRow.date!=originalRow.date){
-      updateValue(updatedRow.date, 'testdate', updatedRow.date)
+        { if (updatedRow.value!=originalRow.value){
+          const base=getBase(updateRow.valuetype)
+          if(updatedRow.value<base.hardmax && updatedRow.value>base.hardmin){
+          updateValue(updatedRow.id, 'value', updatedRow.value)}
+          else{console.log("Value amount not in realistic range")}
+        }
+        else if (updatedRow.testdate!=originalRow.testdate){
+      updateValue(updatedRow.testdate, 'testdate', updatedRow.testdate)
         }
       else{console.log("Nothing to change")}}}
-  onProcessRowUpdateError={handleProcessRowUpdateError}
-        initialState={{
+      
+      initialState={{
           pagination: {
             paginationModel: {
               pageSize: 5,
