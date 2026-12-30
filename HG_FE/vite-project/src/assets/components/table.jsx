@@ -1,5 +1,5 @@
 import Box from '@mui/material/Box';
-import { DataGrid, GridActionsCell, GridCellEditStopReasons} from '@mui/x-data-grid';
+import { DataGrid, GridActionsCellItem} from '@mui/x-data-grid';
 import dayjs from 'dayjs';
 import localizedFormat from 'dayjs/plugin/localizedFormat' 
 import DeleteIcon from '@mui/icons-material/Delete';
