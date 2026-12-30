@@ -1,44 +1,20 @@
 import List from "@mui/material/List";
+import { ListItemIcon, ListItemButton } from "@mui/material";
 import { useState } from "react";
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import ErrorIcon from '@mui/icons-material/Error';
+import MarkEmailReadIcon from '@mui/icons-material/MarkEmailRead';
 import { useAlerts } from "../../Firebase/routes/alertRoutes";
 
 export default function AlertsList(uid){
     //Icon: indicates if read or not
-    //Title: Value Type + Anomoly
-    //Subtitle:Date to convert to date from timestamp
-    //Fold out for message
+    //Title: Value Type + date
+    //Subtitle: Message
     //if read: false show button otherwise show read
-  const [open, setOpen] = useState(true);
 
-  const handleClick = () => {
-    setOpen(!open);
-  };
-return (<List sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}
-      component="nav"
-      aria-labelledby="nested-list-subheader"
-      subheader={
-        <ListSubheader component="div" id="nested-list-subheader">
-          Nested List Items
-        </ListSubheader>
-      }
-    >
-      <ListItemButton onClick={handleClick}>
-        <ListItemIcon>
-          <InboxIcon />
-        </ListItemIcon>
-        <ListItemText primary={title} secondary={messagedate} />
-        {open ? <ExpandLess /> : <ExpandMore />}
-      </ListItemButton>
-      <Collapse in={open} timeout="auto" unmountOnExit>
-        <List component="div" disablePadding>
-          <ListItemButton sx={{ pl: 4 }}>
-            <ListItemIcon>
-              <CustomIcon />
-            </ListItemIcon>
-            <ListItemText secondary={message} />
-          </ListItemButton>
-        </List>
-      </Collapse>
-    </List>
-  );
+const alerts=useAlerts(uid)
+const unreadList=alerts.filter(alert=> alert.read === false);
+const readList=alerts.filter(alert=>alert.read===true)
+
+return ()
 }
