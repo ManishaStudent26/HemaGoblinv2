@@ -14,8 +14,9 @@ import Container from "@mui/material/Container";
 import {useState} from "react";
 import {setConsent} from "../../Firebase/routes/GDPR_Routes"
 import { deleteUser, signOut } from "firebase/auth";
+import { removeUser } from "../../Firebase/routes/userRoutes";
 
-export async function ConsentForm(uid, fullName){
+export async function ConsentForm(uid, CurrentUser, fullName){
 const [state, setState] = useState({
     agree1: false,
     agree2: false,
@@ -32,9 +33,12 @@ const handleChange = (event) => {
   };
 
 
-  handleAccept=()=>{setConsent(uid, fullName);};
-handleLogOut=()=>{signOut(uid);};
-handleReject=()=>{deleteUser(uid)};
+const  handleAccept=async()=>{await setConsent(uid, fullName);};
+const handleLogOut=async()=>{await signOut(uid)
+};
+const handleReject=async ()=>{await deleteUser(CurrentUser);
+    removeUser(uid);
+};
 
     //Title with Users Agreement Form
     //Text: Hi Fullname, to use this app you will need to agree with the statements below.
