@@ -16,8 +16,9 @@ import {setConsent} from "../../Firebase/routes/GDPR_Routes"
 import { deleteUser, signOut } from "firebase/auth";
 import { removeUser } from "../../Firebase/routes/userRoutes";
 import {FormControl, FormControlLabel, Checkbox, Button} from "@mui/material"
+import { auth } from "../../Firebase/firebaseauth";
 
-export function ConsentForm({uid, CurrentUser, fullName}){
+export function ConsentForm({uid, fullName}){
 const [state, setState] = useState({
     agree1: false,
     agree2: false,
@@ -35,10 +36,12 @@ const handleChange = (event) => {
 
 
 const  handleAccept=async()=>{await setConsent(uid, fullName);};
-const handleLogOut=async()=>{await signOut(CurrentUser)
+const handleLogOut=async()=>{await signOut(auth)
 };
-const handleReject=async ()=>{await deleteUser(CurrentUser);
+const handleReject=async ()=>{
     await removeUser(uid);
+    await deleteUser(auth.currentUser);
+    
 };
 
     //Title with Users Agreement Form
@@ -57,11 +60,11 @@ const handleReject=async ()=>{await deleteUser(CurrentUser);
     <p></p>
     <h6>You can also reject the agreement and delete your account.</h6>
     <FormControl component="fieldset" variant="standard">
-    <FormControlLabel required control={<Checkbox checked={agree1} onChange={handleChange} name="agree1"/>} label="I consent to Hema-Goblin storing and processing the blood test results I enter, which are health data, so the app can show my results, graphs and trends."/>
-    <FormControlLabel required control={<Checkbox checked={agree2} onChange={handleChange} name="agree2"/>} label="I understand my data is stored securely, is only visible to me, and is not shared with anyone else" />
-    <FormControlLabel required control={<Checkbox checked={agree3} onChange={handleChange} name="agree3"/>} label="I understand I can withdraw my consent at any time by deleting my account, which permanently removes all my data." />
-    <FormControlLabel required control={<Checkbox checked={agree4} onChange={handleChange} name="agree4"/>} label="I understand Hema-Goblin does not give medical advice, diagnose conditions or replace my doctor. I should discuss my results and any changes with my doctor." />
-    <FormControlLabel required control={<Checkbox checked={agree5} onChange={handleChange} name="agree5"/>} label="I understand the app's trends and warnings depend on the values I enter, and I am responsible for entering them correctly from my lab reports." />
+    <FormControlLabel required control={<Checkbox checked={state.agree1} onChange={handleChange} name="agree1"/>} label="I consent to Hema-Goblin storing and processing the blood test results I enter, which are health data, so the app can show my results, graphs and trends."/>
+    <FormControlLabel required control={<Checkbox checked={state.agree2} onChange={handleChange} name="agree2"/>} label="I understand my data is stored securely, is only visible to me, and is not shared with anyone else" />
+    <FormControlLabel required control={<Checkbox checked={state.agree3} onChange={handleChange} name="agree3"/>} label="I understand I can withdraw my consent at any time by deleting my account, which permanently removes all my data." />
+    <FormControlLabel required control={<Checkbox checked={state.agree4} onChange={handleChange} name="agree4"/>} label="I understand Hema-Goblin does not give medical advice, diagnose conditions or replace my doctor. I should discuss my results and any changes with my doctor." />
+    <FormControlLabel required control={<Checkbox checked={state.agree5} onChange={handleChange} name="agree5"/>} label="I understand the app's trends and warnings depend on the values I enter, and I am responsible for entering them correctly from my lab reports." />
     <Button onClick={handleAccept}
     variant="contained" disabled={[state.agree1, state.agree2, state.agree3, state.agree4, state.agree5].filter((v) => v).length !== 5}>Accept Terms </Button>
     <Button onClick={handleLogOut}variant="outlined">Logout</Button>
