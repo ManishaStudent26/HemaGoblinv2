@@ -26,7 +26,7 @@ try{
             consentname:fullName,
             consentversion:'v1',
             ip:currentIP,
-            consenttime:date,
+            lastupdated:date,
             consentstatus:true
         });
         console.log("New value was saved");
@@ -40,8 +40,14 @@ try{
 }
 
 export async function useConsent(uid){
-
-
+const[consentState, setConsentState]=useState(false)
+useInsertionEffect(()=>{
+    getDoc(doc(db,"userconsent", uid))
+    .then(document=>{if (document.exists()){
+        setConsentState(document.date().consentstatus)
+    }})
+},[uid])
+return consentState
 }
 
 export async function withdrawConsent(uid){
