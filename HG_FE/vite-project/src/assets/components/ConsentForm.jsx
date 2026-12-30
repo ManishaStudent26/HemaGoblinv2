@@ -11,8 +11,9 @@
 
 ☐ I understand the app's trends and warnings depend on the values I enter, and I am responsible for entering them correctly from my lab reports.*/
 import Container from "@mui/material/Container";
-import { useState } from "react";
-import { setConsent } from "../../Firebase/routes/GDPR_Routes"
+import {useState} from "react";
+import {setConsent} from "../../Firebase/routes/GDPR_Routes"
+import { deleteUser, signOut } from "firebase/auth";
 
 export async function ConsentForm(uid, fullName){
 const [state, setState] = useState({
@@ -32,8 +33,8 @@ const handleChange = (event) => {
 
 
   handleAccept=()=>{setConsent(uid, fullName);};
-handleLogOut=()=>{LogOut(uid);};
-handleReject=()=>{DeleteUser(uid)};
+handleLogOut=()=>{signOut(uid);};
+handleReject=()=>{deleteUser(uid)};
 
     //Title with Users Agreement Form
     //Text: Hi Fullname, to use this app you will need to agree with the statements below.

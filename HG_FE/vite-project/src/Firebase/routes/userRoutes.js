@@ -36,3 +36,5 @@ export function GetUser(uid){
 },[uid])
 return userinfo;
     }
+
+export function removeUser(){}
