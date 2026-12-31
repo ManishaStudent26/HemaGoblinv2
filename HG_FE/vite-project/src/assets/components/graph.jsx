@@ -1,13 +1,11 @@
 import { AllCommunityModule, ModuleRegistry } from 'ag-charts-community';
 import {AgCharts} from 'ag-charts-react';
-import {AgChartOptions,CategoryAxisModule,LegendModule, LineSeriesModule,
-ModuleRegistry,NumberAxisModule,} from "ag-charts-community";
+import { useState } from 'react';
 import { Container } from '@mui/system';
 
 
-export default function ValueCharts(dataCollection){
-ModuleRegistry.registerModules([CategoryAxisModule,LegendModule,LineSeriesModule,
-    NumberAxisModule,]);
+export default function ValueCharts({dataCollection}){
+ModuleRegistry.registerModules([AllCommunityModule]);
 
     
     //place holders to function as filters
@@ -26,7 +24,7 @@ ModuleRegistry.registerModules([CategoryAxisModule,LegendModule,LineSeriesModule
         {date:testdate.toDate(),value})
 
     const EGFRChart= () => {
-    const [options, setOptions] = useState<AgChartOptions>({
+    const [options, setOptions] = useState({
     title: {text: "eGFR in mL/min/1.73m²",},
 
     data: eGFRdata,
@@ -44,14 +42,11 @@ ModuleRegistry.registerModules([CategoryAxisModule,LegendModule,LineSeriesModule
 
     ],
 
-    });
-
-
-  return <AgCharts options={options} />;};
+    });;};
 
 
     const TSHChart= () => {
-    const [options, setOptions] = useState<AgChartOptions>({
+    const [options, setOptions] =({
     title: {text: "TSH mU/L",},
 
     data: TSHdata,
@@ -69,12 +64,9 @@ ModuleRegistry.registerModules([CategoryAxisModule,LegendModule,LineSeriesModule
 
     ],
 
-    });
-
-
-  return <AgCharts options={options} />;};
+    });;};
     const CalChart = () => {
-    const [options, setOptions] = useState<AgChartOptions>({
+    const [options, setOptions] = useState({
     title: {text: "Calcium in mmol/L",},
 
     data: Caldata,
@@ -98,7 +90,7 @@ ModuleRegistry.registerModules([CategoryAxisModule,LegendModule,LineSeriesModule
   return <AgCharts options={options} />;};
 
     const LitChart= () => {
-    const [options, setOptions] = useState<AgChartOptions>({
+    const [options, setOptions] = useState({
     title: {text: "Lithium in mmol/L",},
 
     data: Litdata,
@@ -116,16 +108,14 @@ ModuleRegistry.registerModules([CategoryAxisModule,LegendModule,LineSeriesModule
 
     ],
 
-    });
-
-
-  return <AgCharts options={options} />;};
+    });;};
 return<Container>
-    <eGFRChart/>
+    <EGFRChart/>
     <hr/>
     <TSHChart/>
     <hr/>
     <CalChart/>
+    <hr/>
     <LitChart/>
 </Container>
 }
