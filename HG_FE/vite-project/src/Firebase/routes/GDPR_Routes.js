@@ -2,7 +2,7 @@ import { db } from "../../Firebase/firebaseauth";
 import {setDoc, getDoc, Timestamp, updateDoc, doc, collection} from 'firebase/firestore'
 
 
-export async function setConsent({uid}, {fullName}) {
+export async function setConsent(uid, fullName) {
 const url="https://api.ipify.org?format=json";
 const date =Timestamp.now()
 try {
