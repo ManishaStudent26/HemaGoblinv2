@@ -39,8 +39,10 @@ try{
 }
 
 export function useConsent(uid){
+
 const[consentState, setConsentState]=useState(false)
 useEffect(()=>{
+    if (!uid) return;
     getDoc(doc(db,"userconsent",uid))
     .then(document=>{if (document.exists()){
         setConsentState(document.data().consentstatus)
