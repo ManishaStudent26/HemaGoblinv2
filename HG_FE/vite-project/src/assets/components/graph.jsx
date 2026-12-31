@@ -25,7 +25,7 @@ ModuleRegistry.registerModules([CategoryAxisModule,LegendModule,LineSeriesModule
     const Litdata= LitValues.map(({testdate, value})=>
         {date:testdate.toDate(),value})
 
-    const eGFRChart= () => {
+    const EGFRChart= () => {
     const [options, setOptions] = useState<AgChartOptions>({
     title: {text: "eGFR in mL/min/1.73m²",},
 
