@@ -21,7 +21,7 @@ const unreadItems=unreadList.map(alert=>
         
         <ErrorIcon color= 'error'/>
         <p>
-        <b>{alerts.valuetype} alert from {dayjs(alert.messagedate.toDate()).format('ll')}</b>
+        <b>{alerts.valuetype} alert from {dayjs(alert.messagedate.toDate()).format('DD MMM YYYY')}</b>
         </p>
         <p>{alert.message}</p>
         <Button size="small" onClick={() => updateRead(alert.id)}>Mark Read</Button>
