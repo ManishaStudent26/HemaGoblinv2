@@ -50,9 +50,76 @@ ModuleRegistry.registerModules([CategoryAxisModule,LegendModule,LineSeriesModule
   return <AgCharts options={options} />;};
 
 
-    const TSHChart= () => {}
-    const CalChart = () => {}
-    const LitChart= () => {}
+    const TSHChart= () => {
+    const [options, setOptions] = useState<AgChartOptions>({
+    title: {text: "TSH mU/L",},
+
+    data: TSHdata,
+    series: [
+
+      {type: "line",
+
+        xKey: "date",
+
+        yKey: "value",
+
+        yName: "TSH",
+
+      },
+
+    ],
+
+    });
+
+
+  return <AgCharts options={options} />;};
+    const CalChart = () => {
+    const [options, setOptions] = useState<AgChartOptions>({
+    title: {text: "Calcium in mmol/L",},
+
+    data: Caldata,
+    series: [
+
+      {type: "line",
+
+        xKey: "date",
+
+        yKey: "value",
+
+        yName: "Calcium",
+
+      },
+
+    ],
+
+    });
+
+
+  return <AgCharts options={options} />;};
+
+    const LitChart= () => {
+    const [options, setOptions] = useState<AgChartOptions>({
+    title: {text: "Lithium in mmol/L",},
+
+    data: Litdata,
+    series: [
+
+      {type: "line",
+
+        xKey: "date",
+
+        yKey: "value",
+
+        yName: "Lithium",
+
+      },
+
+    ],
+
+    });
+
+
+  return <AgCharts options={options} />;};
 return<Container>
     <eGFRChart/>
     <hr/>
