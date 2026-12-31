@@ -1,8 +1,8 @@
 import { useState } from "react";
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import ErrorIcon from '@mui/icons-material/Error';
-import MarkEmailReadIcon from '@mui/icons-material/MarkEmailRead';
-import { useAlerts } from "../../Firebase/routes/alertRoutes";
+import { useAlerts, updateRead } from "../../Firebase/routes/alertRoutes";
+import Button from "@mui/material/Button";
 
 
 
@@ -14,6 +14,7 @@ export default function AlertsList(uid){
 const alerts=useAlerts(uid)
 const unreadList=alerts.filter(alert=> alert.read === false);
 const readList=alerts.filter(alert=>alert.read===true)
+const handleRead=async()=> await updateRead(alerts.id)
 
 const unreadItems=unreadList.map(
     <li key={alerts.id}>
@@ -23,6 +24,7 @@ const unreadItems=unreadList.map(
         <b>{alerts.valuetype} alert from {datetbd}</b>
         </p>
         <p>{alert.message}</p>
+        <Button size="small" onClick={handleRead(alerts.id)}>Mark Read</Button>
         <hr/>
 
     </li>
@@ -31,6 +33,12 @@ const unreadItems=unreadList.map(
 const readItems=readList.map(
 <li key={alerts.id}>
         <CheckCircleIcon color="success"/>
+        <p>
+        <b>{alerts.valuetype} alert from {datetbd}</b>
+        </p>
+        <p>{alert.message}</p>
+        <Button size="small" disabled>Read</Button>
+        <hr/>
 </li>
 )
 return (<Container>
