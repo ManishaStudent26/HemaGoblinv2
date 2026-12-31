@@ -89,7 +89,7 @@ return(
         <ValueForm uid={currentUser?.uid}></ValueForm>
         </TabPanel>
       <TabPanel value={value} index={3}>
-        <AlertsList/>
+        <AlertsList uid={currentUser?.uid}/>
       </TabPanel>
       
     </Container>
