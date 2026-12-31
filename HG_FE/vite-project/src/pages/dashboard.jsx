@@ -16,6 +16,7 @@ import ValueForm from "../assets/components/valueForm";
 import TableView from '../assets/components/table';
 import { getValuesbyUser } from '../Firebase/routes/valueRoutes';
 import { countUnread } from '../Firebase/routes/alertRoutes';
+import AlertsList from '../assets/components/alerts';
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
 
@@ -87,7 +88,7 @@ return(
         <ValueForm uid={currentUser?.uid}></ValueForm>
         </TabPanel>
       <TabPanel value={value} index={3}>
-        Alerts will go here
+        <AlertsList/>
       </TabPanel>
       
     </Container>
