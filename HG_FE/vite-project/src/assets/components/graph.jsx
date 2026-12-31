@@ -27,7 +27,7 @@ ModuleRegistry.registerModules([AllCommunityModule]);
     const [options, setOptions] = useState({
     title: {text: "eGFR in mL/min/1.73m²",},
 
-    data: eGFRdata,
+    data: eGFRdata.sort((a, b) => a.date - b.date),
     series: [
 
       {type: "line",
@@ -49,7 +49,7 @@ ModuleRegistry.registerModules([AllCommunityModule]);
     const [options, setOptions] =({
     title: {text: "TSH mU/L",},
 
-    data: TSHdata,
+    data: TSHdata.sort((a, b) => a.date - b.date),
     series: [
 
       {type: "line",
@@ -70,7 +70,7 @@ ModuleRegistry.registerModules([AllCommunityModule]);
     const [options, setOptions] = useState({
     title: {text: "Calcium in mmol/L",},
 
-    data: Caldata,
+    data: Caldata.sort((a, b) => a.date - b.date),
     series: [
 
       {type: "line",
@@ -94,7 +94,7 @@ ModuleRegistry.registerModules([AllCommunityModule]);
     const [options, setOptions] = useState({
     title: {text: "Lithium in mmol/L",},
 
-    data: Litdata,
+    data: Litdata.sort((a, b) => a.date - b.date),
     series: [
 
       {type: "line",
