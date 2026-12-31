@@ -1,10 +1,9 @@
 import { db } from "../../Firebase/firebaseauth";
-import {setDoc, getDoc, query, where, Timestamp, updateDoc} from Firestore
+import {setDoc, getDoc, query, where, Timestamp, updateDoc, doc, collection} from 'firebase/Firestore'
 
 
 export async function setConsent({uid}, {fullName}) {
-const url="https://api.ipify.org?format=jsonp&callback=getIP";
-const [currentIP, setCurrentIP]=useState('')
+const url="https://api.ipify.org?format=json";
 const date =Timestamp.now()
 try {
     const response = await fetch(url);
@@ -14,7 +13,6 @@ try {
 
     const result = await response.json();
     console.log(result)
-    setCurrentIP(result)
     ;
   }
 catch (error) {
@@ -24,7 +22,7 @@ try{
         const valueRef= await setDoc(collection(db, "userconsent", uid),{
             consentname:fullName,
             consentversion:'v1',
-            ip:currentIP,
+            ip:result.ip,
             consentdate:date,
             consentstatus:true,
             consentwithdrawdate:null
