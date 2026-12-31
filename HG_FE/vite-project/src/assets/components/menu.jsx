@@ -8,10 +8,19 @@ import { getAuth } from 'firebase/auth';
 const options = [
   'Logout',
   'Delete&Withdraw Consent',
+  'Set Reminder',
   'Change Password',
 
 ];
-export default function(){
+export default function Menu (){
+const [anchorEl, setAnchorEl] = React.useState(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
 const auth=getAuth
  return (
     <div>
