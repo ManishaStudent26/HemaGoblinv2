@@ -16,7 +16,7 @@ const alerts=useAlerts(uid)
 const unreadList=alerts.filter(alert=> alert.read === false);
 const readList=alerts.filter(alert=>alert.read===true)
 
-const unreadItems=unreadList.map(
+const unreadItems=unreadList.map(alert=>
     <li key={alerts.id}>
         
         <ErrorIcon color= 'error'/>
@@ -30,7 +30,7 @@ const unreadItems=unreadList.map(
     </li>
 )
 
-const readItems=readList.map(
+const readItems=readList.map(alert=>
 <li key={alerts.id}>
         <CheckCircleIcon color="success"/>
         <p>
