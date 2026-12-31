@@ -39,21 +39,20 @@ ModuleRegistry.registerModules([AllCommunityModule]);
         yName: "eGFR",
 
       },
-      {
+
+    ],
+     
     axes: {
         x: {
             type: 'time',
         },
     },
-}
-
-    ],
 
     }); return <AgCharts options={options} />;};
 
 
     const TSHChart= () => {
-    const [options, setOptions] =({
+    const [options, setOptions] =useState({
     title: {text: "TSH mU/L",},
 
     data: TSHdata.sort((a, b) => a.date - b.date),
@@ -68,15 +67,14 @@ ModuleRegistry.registerModules([AllCommunityModule]);
         yName: "TSH",
 
       },
-      {
+      
+
+    ],
     axes: {
         x: {
             type: 'time',
         },
     },
-}
-
-    ],
 
     });
      return <AgCharts options={options} />;};
@@ -96,15 +94,13 @@ ModuleRegistry.registerModules([AllCommunityModule]);
         yName: "Calcium",
 
       },
-      {
+
+    ],
     axes: {
         x: {
             type: 'time',
         },
     },
-}
-
-    ],
 
     });
 
@@ -127,15 +123,13 @@ ModuleRegistry.registerModules([AllCommunityModule]);
         yName: "Lithium",
 
       },
-      {
+
+    ],
     axes: {
         x: {
             type: 'time',
         },
     },
-}
-
-    ],
 
     }); return <AgCharts options={options} />;};
 return<Container>
