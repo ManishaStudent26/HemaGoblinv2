@@ -14,14 +14,14 @@ ModuleRegistry.registerModules([AllCommunityModule]);
     const CalValues=dataCollection.filter(record=>record.valuetype==="Calcium")
     const LitValues=dataCollection.filter(record=>record.valuetype==="Lithium")
 
-    const eGFRdata=eGFRvalues.map(({testdate, value})=>
-        {date:testdate.toDate(),value});
-    const TSHdata=TSHvalues.map(({testdate, value})=>
-        {date:testdate.toDate(),value})
-    const Caldata= CalValues.map(({testdate, value})=>
-        {date:testdate.toDate(),value})
-    const Litdata= LitValues.map(({testdate, value})=>
-        {date:testdate.toDate(),value})
+    const eGFRdata=eGFRvalues.map(({testdate, value})=>(
+        {date:testdate.toDate(),value}));
+    const TSHdata=TSHvalues.map(({testdate, value})=>(
+        {date:testdate.toDate(),value}))
+    const Caldata= CalValues.map(({testdate, value})=>(
+        {date:testdate.toDate(),value}))
+    const Litdata= LitValues.map(({testdate, value})=>(
+        {date:testdate.toDate(),value}))
 
     const EGFRChart= () => {
     const [options, setOptions] = useState({
