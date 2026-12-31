@@ -1,6 +1,6 @@
 
 import { db} from "../firebaseauth";
-import { addDoc, getCountFromServer, orderBy, collection, query, where, getDocs, limit, onSnapshot, Timestamp, updateDoc} from "firebase/firestore";
+import { addDoc, getCountFromServer, orderBy, collection, query, where, getDocs, limit, onSnapshot, Timestamp, updateDoc, deleteDoc} from "firebase/firestore";
 import dayjs from "dayjs";
 import { useState, useEffect } from "react";
 
@@ -130,3 +130,11 @@ await updateDoc(readref,{
 //2.1 if number of values of this type is over 3 or more-
 ///2.1.1 for eGFR & Lithium check if consistent decrease-> message for consistent decrease
 //2.1.2.Gradual increase TSH, Calcium and Lithium-> message for consistent increase
+
+export async function removeAlerts(uid)
+{
+    const allAlerts= await useAlerts(uid)
+    allAlerts.forEach(savedAlert => {deleteDoc(doc(db, 'alerts', savedAlert.id))
+    
+    });
+}
