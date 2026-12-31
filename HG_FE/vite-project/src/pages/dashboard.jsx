@@ -83,7 +83,7 @@ return(
         <TableView dataCollection={dataCollection}/>
       </TabPanel>
       <TabPanel value={value} index={1}>
-        <ValueCharts dataColletion={dataCollection}/>
+        <ValueCharts dataCollection={dataCollection}/>
       </TabPanel>
       <TabPanel value={value} index={2}>
         <ValueForm uid={currentUser?.uid}></ValueForm>
