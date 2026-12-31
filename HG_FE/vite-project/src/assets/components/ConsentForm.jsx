@@ -14,11 +14,13 @@ import Container from "@mui/material/Container";
 import {useState} from "react";
 import {setConsent} from "../../Firebase/routes/GDPR_Routes"
 import { deleteUser, signOut } from "firebase/auth";
-import { removeUser } from "../../Firebase/routes/userRoutes";
+import { GetUser, removeUser } from "../../Firebase/routes/userRoutes";
 import {FormControl, FormControlLabel, Checkbox, Button} from "@mui/material"
 import { auth } from "../../Firebase/firebaseauth";
 
-export function ConsentForm({uid, fullName}){
+export function ConsentForm({uid}){
+const userfornames= GetUser(uid);
+const fullName=userfornames.firstname+' '+userfornames.lastname;
 const [state, setState] = useState({
     agree1: false,
     agree2: false,
