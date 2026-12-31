@@ -1,26 +1,26 @@
 import { db } from "../../Firebase/firebaseauth";
-import {setDoc, getDoc, Timestamp, updateDoc, doc, collection} from 'firebase/firestore'
+import {setDoc, getDoc, Timestamp, updateDoc, doc} from 'firebase/firestore'
 
 
 export async function setConsent(uid, fullName) {
 const url="https://api.ipify.org?format=json";
 const date =Timestamp.now()
+let result=('');
 try {
     const response = await fetch(url);
     if (!response.ok) {
       throw new Error(`Response status: ${response.status}`);
     }
 
-    const result = await response.json();
+    result = await response.json();
     console.log(result)
-    return result
     ;
   }
 catch (error) {
     console.error(error.message);}
 try{
         const date= Timestamp.now();
-        const valueRef= await setDoc(collection(db, "userconsent", uid),{
+        const valueRef= await setDoc(doc(db, "userconsent", uid),{
             consentname:fullName,
             consentversion:'v1',
             ip:result.ip,
