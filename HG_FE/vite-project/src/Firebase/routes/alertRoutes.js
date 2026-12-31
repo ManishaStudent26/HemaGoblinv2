@@ -135,5 +135,5 @@ await updateDoc(readref,{
 export async function removeAlerts(userAlerts)
 {
     const allAlerts= userAlerts
-    for (const savedAlert of allAlerts){deleteDoc(doc(db, 'alerts', savedAlert.id))};
+    for (const savedAlert of allAlerts){await deleteDoc(doc(db, 'alerts', savedAlert.id))};
 }

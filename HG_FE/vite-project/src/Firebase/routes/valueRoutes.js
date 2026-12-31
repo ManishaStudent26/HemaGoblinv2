@@ -97,5 +97,5 @@ export async function delValueByID(id)
 
 export async function delValuebyUser(dataCollection){
     const userValues=dataCollection;
-    for (const userValue of userValues){delValueByID(userValue.id)};
+    for (const userValue of userValues){await delValueByID(userValue.id)};
 }
