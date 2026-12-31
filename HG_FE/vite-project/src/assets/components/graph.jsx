@@ -25,5 +25,11 @@ ModuleRegistry.registerModules([CategoryAxisModule,LegendModule,LineSeriesModule
     const Litdata= LitValues.map(({testdate, value})=>
         {date:testdate.toDate(),value})
 
+    const eGFRChart= () => {}
+
+
+    const TSHChart= () => {}
+    const CalChart = () => {}
+    const LitChart= () => {}
 
 }
