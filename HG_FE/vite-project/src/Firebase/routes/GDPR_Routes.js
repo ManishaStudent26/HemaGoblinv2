@@ -1,6 +1,6 @@
 import { db } from "../../Firebase/firebaseauth";
 import {setDoc, getDoc, Timestamp, updateDoc, doc} from 'firebase/firestore'
-
+import { useState, useEffect } from "react";
 
 export async function setConsent(uid, fullName) {
 const url="https://api.ipify.org?format=json";
@@ -38,12 +38,12 @@ try{
 
 }
 
-export async function useConsent(uid){
+export function useConsent(uid){
 const[consentState, setConsentState]=useState(false)
-useInsertionEffect(()=>{
+useEffect(()=>{
     getDoc(doc(db,"userconsent",uid))
     .then(document=>{if (document.exists()){
-        setConsentState(document.date().consentstatus)
+        setConsentState(document.data().consentstatus)
     }})
 },[uid])
 return consentState
