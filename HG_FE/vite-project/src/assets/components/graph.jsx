@@ -1,8 +1,8 @@
 import { AllCommunityModule, ModuleRegistry } from 'ag-charts-community';
 import {AgCharts} from 'ag-charts-react';
-import { createRoot } from "react-dom/client";
 import {AgChartOptions,CategoryAxisModule,LegendModule, LineSeriesModule,
 ModuleRegistry,NumberAxisModule,} from "ag-charts-community";
+import { Container } from '@mui/system';
 
 
 export default function ValueCharts(dataCollection){
@@ -25,11 +25,40 @@ ModuleRegistry.registerModules([CategoryAxisModule,LegendModule,LineSeriesModule
     const Litdata= LitValues.map(({testdate, value})=>
         {date:testdate.toDate(),value})
 
-    const eGFRChart= () => {}
+    const eGFRChart= () => {
+    const [options, setOptions] = useState<AgChartOptions>({
+    title: {text: "eGFR in mL/min/1.73m²",},
+
+    data: eGFRdata,
+    series: [
+
+      {type: "line",
+
+        xKey: "date",
+
+        yKey: "value",
+
+        yName: "eGFR",
+
+      },
+
+    ],
+
+    });
+
+
+  return <AgCharts options={options} />;};
 
 
     const TSHChart= () => {}
     const CalChart = () => {}
     const LitChart= () => {}
-
+return<Container>
+    <eGFRChart/>
+    <hr/>
+    <TSHChart/>
+    <hr/>
+    <CalChart/>
+    <LitChart/>
+</Container>
 }
