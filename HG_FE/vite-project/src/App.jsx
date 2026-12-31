@@ -2,6 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import TestSignInPage from './pages/login.jsx'
 import Dashboard from './pages/dashboard.jsx'
+import { ConsentForm } from './assets/components/ConsentForm.jsx'
 import { AuthProvider } from './Firebase/authContext.jsx'
 import { useRoutes } from 'react-router'
 
@@ -19,6 +20,10 @@ export default function App() {
     {
       path: "/dashboard",
       element: <Dashboard />,
+    },
+    {
+      path:"/consent",
+      element:<ConsentForm/>
     }
   ];
   let routesElement = useRoutes(routesArray);
