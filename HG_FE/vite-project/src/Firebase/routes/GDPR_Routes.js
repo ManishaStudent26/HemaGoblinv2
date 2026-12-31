@@ -1,5 +1,5 @@
 import { db } from "../../Firebase/firebaseauth";
-import {setDoc, getDoc, query, where, Timestamp, updateDoc, doc, collection} from 'firebase/Firestore'
+import {setDoc, getDoc, Timestamp, updateDoc, doc, collection} from 'firebase/firestore'
 
 
 export async function setConsent({uid}, {fullName}) {
