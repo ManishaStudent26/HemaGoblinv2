@@ -42,7 +42,7 @@ ModuleRegistry.registerModules([AllCommunityModule]);
 
     ],
 
-    });;};
+    }); return <AgCharts options={options} />;};
 
 
     const TSHChart= () => {
@@ -64,7 +64,8 @@ ModuleRegistry.registerModules([AllCommunityModule]);
 
     ],
 
-    });;};
+    });
+     return <AgCharts options={options} />;};
     const CalChart = () => {
     const [options, setOptions] = useState({
     title: {text: "Calcium in mmol/L",},
@@ -108,7 +109,7 @@ ModuleRegistry.registerModules([AllCommunityModule]);
 
     ],
 
-    });;};
+    }); return <AgCharts options={options} />;};
 return<Container>
     <EGFRChart/>
     <hr/>
