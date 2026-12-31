@@ -4,6 +4,7 @@ import ErrorIcon from '@mui/icons-material/Error';
 import { useAlerts, updateRead } from "../../Firebase/routes/alertRoutes";
 import Button from "@mui/material/Button";
 import dayjs from "dayjs";
+import { Container } from "@mui/material";
 
 
 
@@ -17,11 +18,11 @@ const unreadList=alerts.filter(alert=> alert.read === false);
 const readList=alerts.filter(alert=>alert.read===true)
 
 const unreadItems=unreadList.map(alert=>
-    <li key={alerts.id}>
+    <li key={alert.id}>
         
         <ErrorIcon color= 'error'/>
         <p>
-        <b>{alerts.valuetype} alert from {dayjs(alert.messagedate.toDate()).format('DD MMM YYYY')}</b>
+        <b>{alert.valuetype} alert from {dayjs(alert.messagedate.toDate()).format('DD MMM YYYY')}</b>
         </p>
         <p>{alert.message}</p>
         <Button size="small" onClick={() => updateRead(alert.id)}>Mark Read</Button>
@@ -31,10 +32,10 @@ const unreadItems=unreadList.map(alert=>
 )
 
 const readItems=readList.map(alert=>
-<li key={alerts.id}>
+<li key={alert.id}>
         <CheckCircleIcon color="success"/>
         <p>
-        <b>{alerts.valuetype} alert from {datetbd}</b>
+        <b>{alert.valuetype} alert from {dayjs(alert.messagedate.toDate()).format('DD MMM YYYY')}</b>
         </p>
         <p>{alert.message}</p>
         <Button size="small" disabled>Read</Button>
