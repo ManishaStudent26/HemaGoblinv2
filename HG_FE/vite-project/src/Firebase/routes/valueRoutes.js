@@ -52,6 +52,7 @@ return baseValue}
 export function getValuesbyUser(uid){
 const[userValues, setUserValues]=useState([])
 useEffect(()=>{
+    if(!uid)return;
     const x=query(collection(db, "bloodvalues"), where ("uid", "==", uid));
     const unsubscribe=onSnapshot(x,(QuerySnapshot)=>
         {const valuecollection=[]
