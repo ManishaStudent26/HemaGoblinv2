@@ -28,7 +28,7 @@ const [anchorEl, setAnchorEl] = React.useState(null);
     await removeUser(uid);
     await deleteUser(auth);}
   const handleReminder=async()=>{ await window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=BLOODTEST')}
-  const handlePassword=async()=>{}
+  //const handlePassword=async()=>{}
  return (
     <div>
       <IconButton
@@ -59,9 +59,9 @@ const [anchorEl, setAnchorEl] = React.useState(null);
       >
           <MenuItem onClick={handleReminder}>Set Reminder
           </MenuItem>
-          <MenuItem onClick={handlePassword}>
+          {/*<MenuItem onClick={handlePassword}>
           Change password
-          </MenuItem>
+          </MenuItem>*/}
           <MenuItem onClick={handleLogOut}>
             Log Out
           </MenuItem>
