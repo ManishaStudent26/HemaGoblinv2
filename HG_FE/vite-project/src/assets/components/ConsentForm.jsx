@@ -41,13 +41,13 @@ const handleChange = (event) => {
   };
 
 
-const  handleAccept=async()=>{await setConsent(uid, fullName);
+const  handleAccept=async()=>{await setConsent(currentUser?.uid, fullName);
   navigate('/dashboard', { replace: true });
 };
 const handleLogOut=async()=>{await signOut(auth)
 };
 const handleReject=async ()=>{
-    await removeUser(uid);
+    await removeUser(currentUser?.uid);
     await deleteUser(auth.currentUser);
     
 };
