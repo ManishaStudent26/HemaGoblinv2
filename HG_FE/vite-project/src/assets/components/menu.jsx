@@ -5,14 +5,7 @@ import MenuItem from '@mui/material/MenuItem';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import { getAuth } from 'firebase/auth';
 
-const options = [
-  'Logout',
-  'Delete&Withdraw Consent',
-  'Set Reminder',
-  'Change Password',
-
-];
-export default function Menu (){
+export default function Menu (auth, uid){
 const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
@@ -21,7 +14,11 @@ const [anchorEl, setAnchorEl] = React.useState(null);
   const handleClose = () => {
     setAnchorEl(null);
   };
-const auth=getAuth
+
+
+  const handleLogOut=something;
+  const handleDelete=something;
+  const handleReminder=something
  return (
     <div>
       <IconButton
@@ -50,11 +47,14 @@ const auth=getAuth
           },
         }}
       >
-        {options.map((option) => (
-          <MenuItem key={option} selected={option === 'Pyxis'} onClick={handleClose}>
-            {option}
+          <MenuItem onClick={handleReminder}>Set Reminder
           </MenuItem>
-        ))}
+          <MenuItem onClick={handleLogOut}>
+            Log Out
+          </MenuItem>
+          <MenuItem onClick={handleDelete}>
+          Delete&Withdraw Consent
+          </MenuItem>
       </Menu>
     </div>
 
