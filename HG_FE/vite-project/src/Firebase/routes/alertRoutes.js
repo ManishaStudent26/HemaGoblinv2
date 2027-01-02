@@ -114,7 +114,7 @@ export function useAlerts(uid)
     };
 
 export async function countUnread(uid){
-const b=query(collection(db,"alerts", where('uid','==',uid), where ('read', '==', false)))
+const b=query(collection(db,"alerts"), where('uid','==',uid), where ('read', '==', false))
 const snapshot=getCountFromServer(b)
 const unreadcounted=(await snapshot).data().count
 return unreadcounted
