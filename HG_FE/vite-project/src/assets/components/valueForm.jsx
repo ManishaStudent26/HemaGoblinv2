@@ -11,6 +11,7 @@ import { getBase } from '../../Firebase/routes/valueRoutes';
 import InputAdornment from '@mui/material/InputAdornment';
 import dayjs from 'dayjs';
 import { checkAnomoly } from '../../Firebase/routes/alertRoutes';
+import { Container } from '@mui/material';
 
 export default function ValueForm({uid})
 {
