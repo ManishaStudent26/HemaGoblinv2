@@ -10,7 +10,7 @@ import { removeUser } from '../../Firebase/routes/userRoutes';
 import { delValuebyUser } from '../../Firebase/routes/valueRoutes';
 import { withdrawConsent } from '../../Firebase/routes/GDPR_Routes';
 
-export default function Menu ({uid}){
+export default function Menu ({uid, dataCollection, alerts}){
 const [anchorEl, setAnchorEl] = React.useState(null);
 const auth=getAuth();
   const open = Boolean(anchorEl);
@@ -24,8 +24,8 @@ const auth=getAuth();
 
   const handleLogOut=async()=>{signOut(auth)};
   const handleDelete=async()=>{
-    await removeAlerts(uid);
-    await delValuebyUser(uid);
+    await removeAlerts(alerts);
+    await delValuebyUser(dataCollection);
     await withdrawConsent(uid);
     await removeUser(uid);
     await deleteUser(auth.currentUser);}
