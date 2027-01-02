@@ -8,6 +8,8 @@ import Tab from '@mui/material/Tab';
 import AutoGraphSharpIcon from '@mui/icons-material/AutoGraphSharp';
 import TableViewSharpIcon from '@mui/icons-material/TableViewSharp';
 import AddSharpIcon from '@mui/icons-material/AddSharp';
+import AlertIcon from '@mui/icons-material/AlertIcon';
+import { Badge } from '@mui/material';
 import Container from "@mui/material/Container";
 import { GetUser } from "../Firebase/routes/userRoutes";
 import { Navigate } from "react-router";
@@ -61,7 +63,7 @@ const {userLogin}=useAuth();
 const{currentUser}=useAuth();
 const currentStatus=useConsent(currentUser?.uid)
 const dataCollection=getValuesbyUser(currentUser?.uid);
-const alerts=useAlerts(uid)
+const alerts=useAlerts(currentUser?.uid)
 const theme= useTheme();
 const handleChange = (event, newValue) => {
     setValue(newValue);
@@ -69,9 +71,9 @@ const handleChange = (event, newValue) => {
 const [value, setValue] = React.useState(0);
 const userInfo=GetUser(currentUser?.uid)
 const [unreadCount, setUnreadCount]=React.useState()
-React.useEffect(()=>{
+React.useEffect(()=>{if (!currentUser){return;}
 countUnread(currentUser?.uid).then(count => setUnreadCount(count))
-});
+}, [currentUser?.uid]);
 
 
 
@@ -79,9 +81,8 @@ return(
 <Container>
   {!userLogin &&(<Navigate to={'/login'} replace={true} />)}
   {currentStatus === false &&(<Navigate to={'/consent'} replace={true}/>)}
-  <h1> Hi {userInfo.firstname}
-    <Settings uid={currentUser?.uid} dataCollection={dataCollection} alerts= {alerts}/>
-  </h1>
+  <box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><h1> Hi {userInfo.firstname}</h1>
+  <Settings uid={currentUser?.uid} dataCollection={dataCollection} alerts= {alerts}/></box>
 <Tabs value={value} onChange={handleChange} aria-label="icon label tabs example">
 
       <Tab icon={<TableViewSharpIcon />} label="TABLE VIEW" {...a11yProps(0)} />
