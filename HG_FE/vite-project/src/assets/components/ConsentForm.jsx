@@ -23,7 +23,7 @@ import { Navigate, useNavigate } from "react-router";
 export function ConsentForm(){
 const {currentUser}=useAuth();
 const {userLogin}=useAuth();
-const user = getUser(currentUser?.uid)
+const user = GetUser(currentUser?.uid)
 const fullName=user.firstname+' '+ user.lastname;
 const [state, setState] = useState({
     agree1: false,
