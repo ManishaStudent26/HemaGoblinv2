@@ -3,14 +3,16 @@ import IconButton from '@mui/material/IconButton';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
-import { signOut } from 'firebase/auth';
+import { getAuth, signOut } from 'firebase/auth';
 import { deleteUser } from 'firebase/auth';
 import { removeAlerts } from '../../Firebase/routes/alertRoutes';
 import { removeUser } from '../../Firebase/routes/userRoutes';
 import { delValuebyUser } from '../../Firebase/routes/valueRoutes';
+import { withdrawConsent } from '../../Firebase/routes/GDPR_Routes';
 
-export default function Menu (auth, uid){
+export default function Menu ({uid}){
 const [anchorEl, setAnchorEl] = React.useState(null);
+const auth=getAuth();
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
