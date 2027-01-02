@@ -64,12 +64,10 @@ const handleReject=async ()=>{
     
     <Container>
     {!userLogin &&(<Navigate to={'/login'} replace={true} />)}
-    <h3>User Agreement</h3>
-    <h6>Hi {fullName} to use this app you will need to agree with the statements below.</h6>
-    <p></p>
-    <h6>If you are unsure if you want to accept the terms at this time you can log out.</h6>
-    <p></p>
-    <h6>You can also reject the agreement and delete your account.</h6>
+    <b>User Agreement</b>
+    <p>Hello {fullName} to use this app you will need to agree with the statements below.</p>
+    <p>If you are unsure if you want to accept the terms at this time you can log out.</p>
+    <p>You can also reject the agreement and delete your account.</p>
     <FormControl component="fieldset" variant="standard">
     <FormControlLabel required control={<Checkbox checked={state.agree1} onChange={handleChange} name="agree1"/>} label="I consent to Hema-Goblin storing and processing the blood test results I enter, which are health data, so the app can show my results, graphs and trends."/>
     <FormControlLabel required control={<Checkbox checked={state.agree2} onChange={handleChange} name="agree2"/>} label="I understand my data is stored securely, is only visible to me, and is not shared with anyone else" />
