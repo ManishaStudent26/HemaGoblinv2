@@ -74,7 +74,7 @@ const [value, setValue] = React.useState(0);
 return(
 <Container>
   {!userLogin &&(<Navigate to={'/login'} replace={true} />)}
-  {!currentStatus &&(<Navigate to={'/consent'} replace={true}/>)}
+  {currentStatus === false &&(<Navigate to={'/consent'} replace={true}/>)}
   <h1> Hi {userInfo.firstname}</h1>
 <Tabs value={value} onChange={handleChange} aria-label="icon label tabs example">
 
