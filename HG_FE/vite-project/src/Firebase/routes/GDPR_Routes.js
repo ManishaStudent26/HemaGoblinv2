@@ -45,7 +45,8 @@ useEffect(()=>{
     getDoc(doc(db,"userconsent",uid))
     .then(document=>{if (document.exists()){
         setConsentState(document.data().consentstatus)
-    }})
+    }
+ else{setConsentState(false)}})
 },[uid])
 return consentState
 }
