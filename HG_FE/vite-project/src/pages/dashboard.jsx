@@ -8,7 +8,7 @@ import Tab from '@mui/material/Tab';
 import AutoGraphSharpIcon from '@mui/icons-material/AutoGraphSharp';
 import TableViewSharpIcon from '@mui/icons-material/TableViewSharp';
 import AddSharpIcon from '@mui/icons-material/AddSharp';
-import AlertIcon from '@mui/icons-material/AlertIcon';
+import MailIcon from '@mui/icons-material/Mail';
 import { Badge } from '@mui/material';
 import Container from "@mui/material/Container";
 import { GetUser } from "../Firebase/routes/userRoutes";
@@ -22,7 +22,7 @@ import AlertsList from '../assets/components/alerts';
 import ValueCharts from '../assets/components/graph';
 import { useConsent } from '../Firebase/routes/GDPR_Routes';
 import Settings from '../assets/components/menu';
-
+import { useAlerts } from '../Firebase/routes/alertRoutes';
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
 
@@ -73,7 +73,7 @@ const userInfo=GetUser(currentUser?.uid)
 const [unreadCount, setUnreadCount]=React.useState()
 React.useEffect(()=>{if (!currentUser){return;}
 countUnread(currentUser?.uid).then(count => setUnreadCount(count))
-}, [currentUser?.uid]);
+}, [currentUser?.uid, alerts]);
 
 
 
@@ -81,14 +81,14 @@ return(
 <Container>
   {!userLogin &&(<Navigate to={'/login'} replace={true} />)}
   {currentStatus === false &&(<Navigate to={'/consent'} replace={true}/>)}
-  <box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><h1> Hi {userInfo.firstname}</h1>
-  <Settings uid={currentUser?.uid} dataCollection={dataCollection} alerts= {alerts}/></box>
+  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><h1> Hi {userInfo.firstname}</h1>
+  <Settings uid={currentUser?.uid} dataCollection={dataCollection} alerts= {alerts}/></Box>
 <Tabs value={value} onChange={handleChange} aria-label="icon label tabs example">
 
       <Tab icon={<TableViewSharpIcon />} label="TABLE VIEW" {...a11yProps(0)} />
       <Tab icon={<AutoGraphSharpIcon />} label="GRAPH VIEW"{...a11yProps(1)} />
       <Tab icon={<AddSharpIcon/>} label="ADD VALUES" {...a11yProps(2)} />
-      <Tab icon={<Badge badgeContent={unreadCount}> <AlertIcon/></Badge>} label="ALERTS"{...a11yProps(3)}/>
+      <Tab icon={<Badge badgeContent={unreadCount}> <MailIcon/></Badge>} label="ALERTS"{...a11yProps(3)}/>
     </Tabs>
     <TabPanel value={value} index={0}>
         <TableView dataCollection={dataCollection}/>
