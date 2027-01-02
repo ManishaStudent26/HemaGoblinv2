@@ -25,6 +25,7 @@ export function GetUser(uid){
     })
 
     useEffect(()=>{
+    if(!uid)return;
     getDoc(doc(db,"users", uid))
     .then(document => {if (document.exists()){
         setuserinfo({

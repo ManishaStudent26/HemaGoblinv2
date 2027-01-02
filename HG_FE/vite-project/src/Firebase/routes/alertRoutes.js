@@ -97,9 +97,8 @@ else{console.log("No enough values recorded to indicate a consistent decrease or
 }
 
 export function useAlerts(uid)
-{
-    const[userAlerts, setUserAlerts]=useState([])
-    useEffect(()=>{
+{  const[userAlerts, setUserAlerts]=useState([])
+    useEffect(()=>{ if(!uid) return;
         const x=query(collection(db, "alerts"), where ("uid", "==", uid));
         const unsubscribe=onSnapshot(x,(QuerySnapshot)=>
             {const valuecollection=[]

@@ -68,7 +68,7 @@ const auth=getAuth();
             Log Out
           </MenuItem>
           <MenuItem onClick={handleDelete}>
-          Delete&Withdraw Consent
+          Delete User&Withdraw Consent
           </MenuItem>
           
       </Menu>

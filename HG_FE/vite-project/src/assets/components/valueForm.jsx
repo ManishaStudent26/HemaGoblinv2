@@ -33,7 +33,7 @@ export default function ValueForm({uid})
         }
       const baseresult=getBase(selectedValue)
     return(
-    <container>
+    <Container>
   
     <form onSubmit={handleSubmit} id="value-form">    
     <LocalizationProvider required dateAdapter={AdapterDayjs}><DateField required label="Testdate" name="testdate" type="date" form="YYYY-MM-DD"/></LocalizationProvider>
@@ -61,5 +61,5 @@ export default function ValueForm({uid})
 }, htmlInput:{min:baseresult.hardmin, max:baseresult.hardmax, step:"0.1"}}}/>
  <Button type="submit" form ="value-form">Submit</Button>
  </form>
-</container>)
+</Container>)
 }
