@@ -3,7 +3,11 @@ import IconButton from '@mui/material/IconButton';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
-import { getAuth } from 'firebase/auth';
+import { signOut } from 'firebase/auth';
+import { deleteUser } from 'firebase/auth';
+import { removeAlerts } from '../../Firebase/routes/alertRoutes';
+import { removeUser } from '../../Firebase/routes/userRoutes';
+import { delValuebyUser } from '../../Firebase/routes/valueRoutes';
 
 export default function Menu (auth, uid){
 const [anchorEl, setAnchorEl] = React.useState(null);
@@ -16,8 +20,13 @@ const [anchorEl, setAnchorEl] = React.useState(null);
   };
 
 
-  const handleLogOut=something;
-  const handleDelete=something;
+  const handleLogOut=async()=>{signOut(auth)};
+  const handleDelete=async()=>{
+    await removeAlerts(uid);
+    await delValuebyUser(uid);
+    await withdrawConsent(uid)
+    await removeUser(uid);
+    await deleteUser(auth);}
   const handleReminder=something
  return (
     <div>
