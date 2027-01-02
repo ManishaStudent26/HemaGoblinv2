@@ -10,7 +10,7 @@ import { removeUser } from '../../Firebase/routes/userRoutes';
 import { delValuebyUser } from '../../Firebase/routes/valueRoutes';
 import { withdrawConsent } from '../../Firebase/routes/GDPR_Routes';
 
-export default function Menu ({uid, dataCollection, alerts}){
+export default function Settings ({uid, dataCollection, alerts}){
 const [anchorEl, setAnchorEl] = React.useState(null);
 const auth=getAuth();
   const open = Boolean(anchorEl);
