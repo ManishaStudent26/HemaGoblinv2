@@ -19,6 +19,7 @@ import { countUnread } from '../Firebase/routes/alertRoutes';
 import AlertsList from '../assets/components/alerts';
 import ValueCharts from '../assets/components/graph';
 import { useConsent } from '../Firebase/routes/GDPR_Routes';
+import Settings from '../assets/components/menu';
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -78,7 +79,9 @@ return(
 <Container>
   {!userLogin &&(<Navigate to={'/login'} replace={true} />)}
   {currentStatus === false &&(<Navigate to={'/consent'} replace={true}/>)}
-  <h1> Hi {userInfo.firstname}</h1>
+  <h1> Hi {userInfo.firstname}
+    <Settings uid={currentUser?.uid} dataCollection={dataCollection} alerts= {alerts}/>
+  </h1>
 <Tabs value={value} onChange={handleChange} aria-label="icon label tabs example">
 
       <Tab icon={<TableViewSharpIcon />} label="TABLE VIEW" {...a11yProps(0)} />
