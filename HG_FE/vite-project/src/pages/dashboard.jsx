@@ -84,7 +84,7 @@ return(
       <Tab icon={<TableViewSharpIcon />} label="TABLE VIEW" {...a11yProps(0)} />
       <Tab icon={<AutoGraphSharpIcon />} label="GRAPH VIEW"{...a11yProps(1)} />
       <Tab icon={<AddSharpIcon/>} label="ADD VALUES" {...a11yProps(2)} />
-      <Tab icon={<Badge badgeContent={unreadnr}> <AlertIcon/></Badge>} label="ALERTS"{...a11yProps(3)}/>
+      <Tab icon={<Badge badgeContent={unreadCount}> <AlertIcon/></Badge>} label="ALERTS"{...a11yProps(3)}/>
     </Tabs>
     <TabPanel value={value} index={0}>
         <TableView dataCollection={dataCollection}/>
