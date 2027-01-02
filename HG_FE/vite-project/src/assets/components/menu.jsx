@@ -24,10 +24,11 @@ const [anchorEl, setAnchorEl] = React.useState(null);
   const handleDelete=async()=>{
     await removeAlerts(uid);
     await delValuebyUser(uid);
-    await withdrawConsent(uid)
+    await withdrawConsent(uid);
     await removeUser(uid);
     await deleteUser(auth);}
-  const handleReminder=something
+  const handleReminder=async()=>{ await window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=BLOODTEST')}
+  const handlePassword=async()=>{}
  return (
     <div>
       <IconButton
@@ -58,12 +59,16 @@ const [anchorEl, setAnchorEl] = React.useState(null);
       >
           <MenuItem onClick={handleReminder}>Set Reminder
           </MenuItem>
+          <MenuItem onClick={handlePassword}>
+          Change password
+          </MenuItem>
           <MenuItem onClick={handleLogOut}>
             Log Out
           </MenuItem>
           <MenuItem onClick={handleDelete}>
           Delete&Withdraw Consent
           </MenuItem>
+          
       </Menu>
     </div>
 
