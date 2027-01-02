@@ -70,7 +70,7 @@ const [value, setValue] = React.useState(0);
 const userInfo=GetUser(currentUser?.uid)
 const [unreadCount, setUnreadCount]=React.useState()
 React.useEffect(()=>{
-setUnreadCount(countUnread(currentUser?.uid))
+countUnread(currentUser?.uid).then(count => setUnreadCount(count))
 });
 
 
