@@ -66,9 +66,11 @@ const handleChange = (event, newValue) => {
     setValue(newValue);
   };
 const [value, setValue] = React.useState(0);
-  const userInfo=GetUser(currentUser?.uid)
-  const unreadnr=countUnread(currentUser?.uid)
-
+const userInfo=GetUser(currentUser?.uid)
+const [unreadCount, setUnreadCount]=React.useState()
+React.useEffect(()=>{
+setUnreadCount(countUnread(currentUser?.uid))
+});
 
 
 
