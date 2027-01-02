@@ -18,11 +18,12 @@ import { GetUser, removeUser } from "../../Firebase/routes/userRoutes";
 import {FormControl, FormControlLabel, Checkbox, Button} from "@mui/material"
 import { auth } from "../../Firebase/firebaseauth";
 import { useAuth } from "../../Firebase/authContext";
+import { Navigate, useNavigate } from "react-router";
 
 export function ConsentForm(){
-const authforuid=useAuth;
-const userfornames= GetUser(currentUser.uid);
-const fullName=userfornames.firstname+' '+userfornames.lastname;
+const {currentUser}=useAuth;
+const {userLogin}=useAuth;
+const fullName=currentUser.firstname+' '+currentUser.lastname;
 const [state, setState] = useState({
     agree1: false,
     agree2: false,
@@ -30,7 +31,7 @@ const [state, setState] = useState({
     agree4:false,
     agree5:false
   });
-
+const navigate=useNavigate();
 const handleChange = (event) => {
     setState({
       ...state,
@@ -39,7 +40,9 @@ const handleChange = (event) => {
   };
 
 
-const  handleAccept=async()=>{await setConsent(uid, fullName);};
+const  handleAccept=async()=>{await setConsent(uid, fullName);
+  navigate('/dashboard', { replace: true });
+};
 const handleLogOut=async()=>{await signOut(auth)
 };
 const handleReject=async ()=>{
@@ -57,7 +60,10 @@ const handleReject=async ()=>{
     //the user also has the option to logout and delete the account
 
     return(
-    <Container><h3>User Agreement</h3>
+    
+    <Container>
+    {!userLogin &&(<Navigate to={'/login'} replace={true} />)}
+    <h3>User Agreement</h3>
     <h6>Hi {fullName} to use this app you will need to agree with the statements below.</h6>
     <p></p>
     <h6>If you are unsure if you want to accept the terms at this time you can log out.</h6>
