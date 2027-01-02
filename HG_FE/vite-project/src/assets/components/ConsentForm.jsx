@@ -21,8 +21,8 @@ import { useAuth } from "../../Firebase/authContext";
 import { Navigate, useNavigate } from "react-router";
 
 export function ConsentForm(){
-const {currentUser}=useAuth;
-const {userLogin}=useAuth;
+const {currentUser}=useAuth();
+const {userLogin}=useAuth();
 const fullName=currentUser.firstname+' '+currentUser.lastname;
 const [state, setState] = useState({
     agree1: false,
