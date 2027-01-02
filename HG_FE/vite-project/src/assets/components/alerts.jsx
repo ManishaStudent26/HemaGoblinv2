@@ -8,12 +8,11 @@ import { Container } from "@mui/material";
 
 
 
-export default function AlertsList({uid}){
+export default function AlertsList({alerts}){
     //Icon: indicates if read or not
     //Title: Value Type + date
     //Subtitle: Message
     //if read: false show button otherwise show read
-const alerts=useAlerts(uid)
 const unreadList=alerts.filter(alert=> alert.read === false);
 const readList=alerts.filter(alert=>alert.read===true)
 

@@ -60,6 +60,7 @@ const {userLogin}=useAuth();
 const{currentUser}=useAuth();
 const currentStatus=useConsent(currentUser?.uid)
 const dataCollection=getValuesbyUser(currentUser?.uid);
+const alerts=useAlerts(uid)
 const theme= useTheme();
 const handleChange = (event, newValue) => {
     setValue(newValue);
@@ -93,7 +94,7 @@ return(
         <ValueForm uid={currentUser?.uid}></ValueForm>
         </TabPanel>
       <TabPanel value={value} index={3}>
-        <AlertsList uid={currentUser?.uid}/>
+        <AlertsList alerts={alerts}/>
       </TabPanel>
       
     </Container>

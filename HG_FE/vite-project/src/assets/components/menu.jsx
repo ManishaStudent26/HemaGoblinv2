@@ -28,7 +28,7 @@ const auth=getAuth();
     await delValuebyUser(uid);
     await withdrawConsent(uid);
     await removeUser(uid);
-    await deleteUser(auth);}
+    await deleteUser(auth.currentUser);}
   const handleReminder=async()=>{ await window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=BLOODTEST')}
   //const handlePassword=async()=>{}
  return (
